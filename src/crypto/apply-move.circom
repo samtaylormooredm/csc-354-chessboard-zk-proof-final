@@ -10,7 +10,9 @@ template IsZero() {
     value * out === 0;
 }
 
-template ApplyMove() {
+template ApplyMoveIfEnabled() {
+    signal input enabled;
+    enabled * (enabled - 1) === 0;
     signal input board[64];
     signal input source;
     signal input destination;
@@ -18,7 +20,7 @@ template ApplyMove() {
 
     component sameSquare = IsZero();
     sameSquare.value <== source - destination;
-    sameSquare.out === 0;
+    enabled * sameSquare.out === 0;
 
     component isSource[64];
     component isDestination[64];
@@ -41,19 +43,38 @@ template ApplyMove() {
         pieceSum += selectedPiece[i];
     }
 
-    sourceMatches === 1;
-    destinationMatches === 1;
+    enabled * (sourceMatches - 1) === 0;
+    enabled * (destinationMatches - 1) === 0;
 
     signal movingPiece <== pieceSum;
     component sourceIsEmpty = IsZero();
     sourceIsEmpty.value <== movingPiece;
-    sourceIsEmpty.out === 0;
+    enabled * sourceIsEmpty.out === 0;
 
     signal placedPiece[64];
+    signal updated[64];
     for (var i = 0; i < 64; i++) {
         placedPiece[i] <== movingPiece * isDestination[i].out;
-        nextBoard[i] <==
+        updated[i] <==
             board[i] * (1 - isSource[i].out - isDestination[i].out)
             + placedPiece[i];
+        nextBoard[i] <== board[i] + enabled * (updated[i] - board[i]);
+    }
+}
+template ApplyMove() {
+    signal input board[64];
+    signal input source;
+    signal input destination;
+    signal output nextBoard[64];
+
+    component move = ApplyMoveIfEnabled();
+    move.enabled <== 1;
+    move.source <== source;
+    move.destination <== destination;
+    for (var i = 0; i < 64; i++) {
+        move.board[i] <== board[i];
+    }
+    for (var i = 0; i < 64; i++) {
+        nextBoard[i] <== move.nextBoard[i];
     }
 }

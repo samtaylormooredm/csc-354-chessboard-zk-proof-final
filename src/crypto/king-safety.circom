@@ -22,13 +22,16 @@ template FindKing(color) {
     square <== kingSquare;
 }
 
-template IsKingSafeAfterMove(moverColor) {
+template KingSafetyAfterMoveIfEnabled(moverColor) {
+    signal input enabled;
     signal input board[64];
     signal input source;
     signal input destination;
     signal output safe;
+    signal output givesCheck;
 
-    component move = ApplyMove();
+    component move = ApplyMoveIfEnabled();
+    move.enabled <== enabled;
     move.source <== source;
     move.destination <== destination;
 
@@ -46,4 +49,33 @@ template IsKingSafeAfterMove(moverColor) {
 
     opponentAttack.targetSquare <== king.square;
     safe <== 1 - opponentAttack.attacked;
+
+    component defendingKing = FindKing(1 - moverColor);
+    component moverAttack = IsSquareAttacked(moverColor);
+
+    for (var i = 0; i < 64; i++) {
+        defendingKing.board[i] <== move.nextBoard[i];
+        moverAttack.board[i] <== move.nextBoard[i];
+    }
+
+    moverAttack.targetSquare <== defendingKing.square;
+    givesCheck <== moverAttack.attacked;
+}
+template IsKingSafeAfterMove(moverColor) {
+    signal input board[64];
+    signal input source;
+    signal input destination;
+    signal output safe;
+    signal output givesCheck;
+
+    component safety = KingSafetyAfterMoveIfEnabled(moverColor);
+    safety.enabled <== 1;
+    safety.source <== source;
+    safety.destination <== destination;
+    for (var i = 0; i < 64; i++) {
+        safety.board[i] <== board[i];
+    }
+
+    safe <== safety.safe;
+    givesCheck <== safety.givesCheck;
 }

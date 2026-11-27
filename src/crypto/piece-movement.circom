@@ -121,7 +121,7 @@ template IsLegalMove(color) {
     signal output legal;
 
     component movement = IsPseudoLegalMove(color);
-    component kingSafety = IsKingSafeAfterMove(color);
+    component kingSafety = KingSafetyAfterMoveIfEnabled(color);
 
     movement.source <== source;
     movement.destination <== destination;
@@ -133,5 +133,6 @@ template IsLegalMove(color) {
         kingSafety.board[i] <== board[i];
     }
 
+    kingSafety.enabled <== movement.allowed;
     legal <== movement.allowed * kingSafety.safe;
 }
