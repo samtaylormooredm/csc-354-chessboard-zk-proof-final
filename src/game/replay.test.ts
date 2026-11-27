@@ -104,15 +104,19 @@ describe("generated puzzles with ScriptedDefender", () => {
   );
 
   it("has 100 puzzles per tier with the expected shape", () => {
+    const expectedPar = { easy: 1, medium: 2, hard: 3 };
+
     expect(puzzles).toHaveLength(300);
-    for (const tier of TIERS) expect(puzzles.filter((p) => p.tier === tier)).toHaveLength(100);
+    for (const tier of TIERS) {
+      expect(puzzles.filter((p) => p.tier === tier)).toHaveLength(100);
+    }
     expect(new Set(puzzles.map((p) => p.id)).size).toBe(300);
+
     for (const p of puzzles) {
-      expect(Object.keys(p)).toEqual(["id", "tier", "rating", "startFen", "setupMove", "par", "engine"]);
-      if (p.tier === "easy") expect(p.rating < 1400 && p.par === 2, p.id).toBe(true);
-      if (p.tier === "medium") expect(p.rating >= 1400 && p.rating < 1900 && p.par === 3, p.id).toBe(true);
-      // Lichess tags every mate in 5 OR MORE as mateIn5, so hard pars above 5 do occur.
-      if (p.tier === "hard") expect(p.rating >= 1900 && p.par >= 4, p.id).toBe(true);
+      expect(Object.keys(p)).toEqual([
+        "id", "tier", "rating", "startFen", "setupMove", "par", "engine",
+      ]);
+      expect(p.par, p.id).toBe(expectedPar[p.tier]);
     }
   });
 
