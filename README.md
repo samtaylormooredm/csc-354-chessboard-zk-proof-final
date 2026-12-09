@@ -1,9 +1,13 @@
 # csc-354-chessboard-zk-proof-final
 
 Chess puzzle competition for CSC 354. Players solve "mate in N" puzzles against a
-deterministic Stockfish defender; fewest moves to checkmate wins. The cryptography
-(commitments, zero-knowledge proofs) is written by hand by the team in `src/crypto` and is
-currently stubbed out.
+deterministic Stockfish defender; fewest moves to checkmate wins. Tiers: easy = mate in 1,
+medium = mate in 2, hard = mate in 3. The cryptography (commitments, zero-knowledge proofs) is
+written by hand by the team in `src/crypto`. The commitments are still stubbed out; a Groth16
+mate-in-1 proof (Circom + snarkjs) works for the easy puzzles it supports.
+
+The proving key `public/circuits/mate1-w-v1/mate-in-one_final.zkey` (83 MB) is not in git;
+get a copy from the team. Don't regenerate it: new keys invalidate existing proofs.
 
 ## Run it
 
@@ -20,18 +24,26 @@ pnpm dev            # http://localhost:5173
 | `pnpm build-puzzles` | Rebuild `public/puzzles/*.json` from the Lichess database (downloads ~310 MB into `.cache/`) |
 | `pnpm verify --puzzle <id> --moves "e8e1 e1f1"` | Replay a solution; prints result, move count, full line, canonical string |
 | `pnpm engine:node-results` | Record Node engine moves for 20 positions; then open `/engine-compare.html` in `pnpm dev` to compare with the browser |
+| `pnpm verify-proof --puzzle <id> --proof <path>` | Verify a mate-in-1 proof (public inputs rebuilt from the puzzle) |
+| `pnpm tsx scripts/witness-test.ts` | Check the compiled circuit (in `build/`) against chess.js on every supported easy puzzle |
+| `pnpm tsx scripts/make-input.ts <id> [uciMove]` | Write `build/proofs/<id>/expected-public.json` (and `input.json` with a move) |
 
 `pnpm verify` exits 0 for a mate, 1 for failed/incomplete, 2 for rejected input (illegal move,
-unknown puzzle, moves after the game ended). Add `--json` for machine-readable output.
+unknown puzzle, moves after the game ended). `pnpm verify-proof` exits 0 for a valid proof,
+1 for invalid, 2 for rejected input or an unsupported puzzle. Add `--json` to either for
+machine-readable output.
 
 ## How it fits together
 
 - `src/game` — pure TypeScript rules: attempt state machine, `replay()`, `canonicalSolution()`.
 - `src/engine` — `Defender` interface, shared UCI driver, Stockfish adapters (browser Web
   Worker, Node child process), `ScriptedDefender` for tests.
-- `src/crypto` — interfaces only; every function throws `NotImplemented`. Team-owned.
+- `src/crypto` — team-owned. Commitment stubs (throw `NotImplemented`), the mate-in-1 Circom
+  circuit, its input builder, prover Web Worker and snarkjs proof functions. See
+  `src/crypto/README.md`.
 - `src/ui` — React app.
-- `scripts` — puzzle builder, verifier CLI, engine comparison.
+- `scripts` — puzzle builder, verifier CLIs (replay and proof), engine comparison, circuit dev.
+- `public/circuits/mate1-w-v1` — compiled circuit and Groth16 keys.
 
 The canonical solution string the crypto commits to is
 
@@ -48,3 +60,5 @@ See `CLAUDE.md` for the project rules (no AI-written crypto, determinism, canoni
   A deployed build ships the engine files, so GPL terms apply to distribution.
 - Board and pieces: [react-chessboard](https://github.com/Clariity/react-chessboard) default pieces, MIT.
   Rules: [chess.js](https://github.com/jhlywa/chess.js), BSD-2-Clause.
+- Proofs: [snarkjs](https://github.com/iden3/snarkjs) 0.7.6, GPL-3.0; circuits compiled with
+  [Circom](https://github.com/iden3/circom). Setup uses PSE Perpetual Powers of Tau.
