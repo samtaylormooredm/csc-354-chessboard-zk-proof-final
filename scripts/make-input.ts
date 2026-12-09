@@ -2,8 +2,8 @@
 // Writes build/proofs/<puzzleId>/expected-public.json (what a verifier rebuilds from the puzzle id alone)
 // and, if a move is given, input.json (the prover's full input, including the private move).
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
-import { Chess } from "chess.js";
-import { publicMateInputs, squareIndex } from "../src/crypto/mate-inputs.mjs";
+import {Chess, type Square} from "chess.js";
+import { publicMateInputs, squareIndex } from "../src/crypto/mate-inputs";
 
 const ROOT = new URL("../", import.meta.url);
 const [puzzleId, move] = process.argv.slice(2);
@@ -27,7 +27,7 @@ writeFileSync(new URL("expected-public.json", dir), JSON.stringify(expected) + "
 
 if (move) {
     if (!/^[a-h][1-8][a-h][1-8]$/.test(move)) { console.error("move must be plain lowercase UCI like d1h5"); process.exit(2); }
-    const input = { ...pub, source: squareIndex(move.slice(0, 2)), destination: squareIndex(move.slice(2, 4)) };
+    const input = { ...pub, source: squareIndex(move.slice(0, 2) as Square), destination: squareIndex(move.slice(2, 4) as Square) };
     writeFileSync(new URL("input.json", dir), JSON.stringify(input) + "\n");
 }
 console.log(`wrote ${new URL(".", dir).pathname}`);
