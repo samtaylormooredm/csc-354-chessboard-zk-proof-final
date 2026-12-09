@@ -1,9 +1,15 @@
 /**
- * Cryptography interfaces: STUBS ONLY.
+ * Cryptography interfaces (team-owned, see README.md).
  *
- * This folder is hand-written by the team. Every function here throws
- * `new Error("NotImplemented")` until the team replaces it. See README.md in this folder.
+ * Commitment functions are still stubs that throw "NotImplemented".
+ * Mate-in-1 proof functions use snarkjs and the keys in public/circuits/mate1-w-v1/.
  */
+
+import { groth16, type Groth16Proof } from "snarkjs";
+import type { Puzzle } from "../game/types";
+import type { ProveRequest, ProveResponse } from "./prove-worker";
+import { publicSignals, puzzlePublicInputs } from "./mate-in-one";
+
 
 /** Result of a commitment: the public commitment and whatever is needed to open it later. */
 export interface Commitment {
@@ -62,4 +68,52 @@ export function verifyOpening(
 export function commitMoveCount(k: number): Promise<Commitment> {
   void k;
   return Promise.reject(new Error(NOT_IMPLEMENTED));
+}
+
+export function proveMateInOne(puzzle: Puzzle, move: string): Promise<Groth16Proof>{
+  const worker = new Worker(new URL("./prove-worker.ts", import.meta.url), { type: "module" });
+  return new Promise<Groth16Proof>((resolve, reject) => {
+    worker.onmessage = (event: MessageEvent<ProveResponse>) => {
+      worker.terminate();
+      const reply = event.data;
+      if (reply.ok) resolve(reply.proof);
+      else reject(new Error(reply.error));
+    };
+
+    worker.onerror = (event) => {
+      worker.terminate();
+      reject(new Error(event.message || "Prover worker crashed"));
+    };
+
+    const request: ProveRequest = { puzzle, move };
+    worker.postMessage(request);
+  });
+}
+
+let vkeyPromise: Promise<unknown> | undefined;
+
+function loadVerificationKey(): Promise<unknown> {
+  vkeyPromise ??= fetch(`${import.meta.env.BASE_URL}circuits/mate1-w-v1/verification_key.json`)
+      .then((r) => {
+        if (!r.ok) throw new Error(`Could not load verification key (HTTP ${r.status})`);
+        return r.json();
+      });
+  return vkeyPromise;
+}
+
+export async function verifyMateInOne(puzzle: Puzzle, proof: Groth16Proof): Promise<boolean> {
+  const vkey = await loadVerificationKey();
+  return groth16.verify(vkey, publicSignals(puzzlePublicInputs(puzzle)), proof);
+}
+
+export function canProveMateInOne(puzzle: Puzzle): boolean{
+  if (puzzle.tier !== "easy"){
+    return false;
+  }
+  try {
+    puzzlePublicInputs(puzzle);
+    return true;
+  } catch {
+    return false;
+  }
 }

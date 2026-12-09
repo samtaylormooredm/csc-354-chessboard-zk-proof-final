@@ -10,7 +10,6 @@ import { readFile } from "node:fs/promises";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
-import { IllegalMoveError } from "../src/game/moves";
 import { TIERS, type Puzzle } from "../src/game/types";
 import { publicSignals, puzzlePublicInputs } from "../src/crypto/mate-in-one";
 import { groth16, type Groth16Proof } from "snarkjs";
