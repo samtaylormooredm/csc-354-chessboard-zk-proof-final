@@ -12,19 +12,22 @@
     "test:engine": "vitest run --config vitest.engine.config.ts",
     "build-puzzles": "tsx scripts/build-puzzles.ts",
     "verify": "tsx scripts/verify.ts",
-    "engine:node-results": "tsx scripts/engine-node-results.ts"
+    "engine:node-results": "tsx scripts/engine-node-results.ts",
+    "verify-proof": "tsx scripts/verify-proof.ts"
   },
   "dependencies": {
     "chess.js": "^1.4.0",
     "react": "^19.3.1",
     "react-chessboard": "^5.12.1",
     "react-dom": "^19.3.1",
+    "snarkjs": "0.7.6",
     "stockfish": "19.0.1"
   },
   "devDependencies": {
     "@types/node": "^26.6.6",
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
+    "@types/snarkjs": "^0.7.9",
     "@vitejs/plugin-react": "^6.3.0",
     "tsx": "^4.23.15",
     "typescript": "^7.0.2",
