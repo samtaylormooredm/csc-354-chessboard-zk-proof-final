@@ -50,7 +50,8 @@ for (const tier of ["medium", "hard"] as const) {
 
     catalog.push({ puzzle, preMateFen });
   }
-
 }
 
-writeFileSync("src/game/multi-proof-positions.json", JSON.stringify(catalog, null, 2) + "\n");
+const json = JSON.stringify(catalog, null, 2) + "\n";
+writeFileSync("src/game/multi-proof-positions.json", json);
+writeFileSync("supabase/functions/_shared/puzzles/multi-proof-positions.json", json);

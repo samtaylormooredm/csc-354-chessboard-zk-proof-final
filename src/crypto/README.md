@@ -15,8 +15,8 @@ The mate-in-1 proof functions in `index.ts` are real (see below):
 
 | Function | Purpose |
 | --- | --- |
-| `proveMateInOne(puzzle, move)` | Groth16 proof that `move` mates, made in a Web Worker |
-| `verifyMateInOne(puzzle, proof)` | Verify a proof against public inputs rebuilt from `puzzle` |
+| `proveMateInOne(puzzle, move, preMateFen?)` | Generate a mating-move proof in a Web Worker from the Easy start or catalog position |
+| `verifyMateInOne(puzzle, proof, preMateFen?)` | Verify a proof in the browser against the same position used to generate it |
 | `canProveMateInOne(puzzle)` | Easy-tier puzzle the circuit supports |
 
 Rules for AI assistants working in this repository:
@@ -35,8 +35,6 @@ What the rest of the app provides to this folder:
   Its format is pinned by tests in `src/game/canonical.test.ts`.
 - `replay(puzzle, playerMovesUci, defender)` in `src/game/replay.ts` deterministically
   re-plays a solution; `pnpm verify` wraps it as a CLI.
-- The UI calls `commitSolution(...)` from the "Submit solution" button. While the stub throws
-  `NotImplemented`, the UI shows the canonical string instead.
 
 ## Mate-in-1 proof
 
@@ -53,13 +51,25 @@ The player proves they know a mating move without revealing it.
 - `mate-in-one.ts` (browser and Node): `puzzlePublicInputs`, `moveToCircuitInput`,
   `publicSignals`.
 - `prove-worker.ts`: Web Worker running `groth16.fullProve`.
-- **The verifier always rebuilds the public inputs from the puzzle and never trusts
-  prover-supplied ones.** `verifyMateInOne` and `pnpm verify-proof` both do this.
+- The leaderboard and the CLI share `checkSubmission`. It rebuilds public inputs from the
+  bundled Easy starting board or from the cataloged position for a Medium or Hard puzzle.
+  The client supplies the puzzle ID and proof.
 
-Artifacts live in `public/circuits/mate1-w-v1/`: `mate-in-one.wasm`, `verification_key.json`
-and `mate-in-one_final.zkey`. The zkey (83 MB) is gitignored; get it from the team, don't
-regenerate it. A fresh setup produces different keys and invalidates every proof. Changing the
-circuit means a recompile, a new setup and a new version folder (`mate1-w-v2`).
+## Medium and Hard catalog
+
+`src/game/multi-proof-positions.json` records one reachable pre-mate position per puzzle,
+along with the original puzzle and engine settings. The same catalog is bundled with
+`submit-proof`. Build both copies with
+`node --import tsx scripts/build-multi-proof-positions.ts`.
+The catalog position is public. The proof covers the final mating move from that
+position, and earlier moves can sometimes be inferred from the public board.
+
+## Proof artifacts
+
+The compiled WASM and verification key are in `public/circuits/mate1-w-v1/`. The browser
+loads the matching proving key from the public URLs in `VITE_ZKEY_PARTS`, or uses the local
+`mate-in-one_final.zkey` fallback. A new circuit version needs its own keys and artifact folder.
+Keep the existing key pair together for this deployment.
 
 Rebuilding (team only; build output goes in gitignored `build/`):
 

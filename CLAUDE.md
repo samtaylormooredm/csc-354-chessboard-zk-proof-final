@@ -15,11 +15,10 @@ solutions stay secret.
 - The team approved `snarkjs` (0.7.6, plus `@types/snarkjs`) for Groth16 proving/verifying.
   That approval covers nothing else.
 - The commitment functions (`commitSolution`, `verifyOpening`, `commitMoveCount`) are stubs that
-  `throw new Error("NotImplemented")`. Leave them. The UI catches `NotImplemented` and shows the
-  canonical solution string instead.
+  `throw new Error("NotImplemented")`. Leave them. The UI uses the mate-in-one proof flow.
 - The mate-in-1 proof functions (`proveMateInOne`, `verifyMateInOne`, `canProveMateInOne`) are
-  real. See `src/crypto/README.md`. A verifier always rebuilds public inputs from the puzzle,
-  never from the prover.
+  real. See `src/crypto/README.md`. The verifier rebuilds public inputs from the Easy starting
+  board or the bundled Medium/Hard catalog position.
 - Proving keys in `public/circuits/<version>/` are shared by the team; never rerun the setup.
   Changing a circuit needs a recompile, a new setup and a new version folder.
 
@@ -64,7 +63,7 @@ code lives only in `src/engine/stockfish-browser.ts` and `src/engine/stockfish-n
 ## Puzzle data
 - Source: Lichess puzzle DB (CC0), `lichess_db_puzzle.csv.zst`, streamed + decompressed
   (multi-frame zstd, see `scripts/zstd-frames.ts`). `data/lichess-lines.json` holds the Lichess
-  solution lines for tests only; it must not be served to the browser.
+  solution lines for tests and catalog generation. Keep this file out of the browser build.
 - Don't name files `*.node.ts`: tsx treats `.node` as a native-addon extension.
 - The CSV `FEN` is the position BEFORE the opponent's first move; `Moves[0]` is the opponent's
   move. Player starts from FEN + Moves[0].
