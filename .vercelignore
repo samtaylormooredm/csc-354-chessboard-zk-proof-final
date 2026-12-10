@@ -1,0 +1,17 @@
+# Files the Vercel CLI must not upload when deploying from a local folder.
+
+# Private or local-only data (server/ holds puzzle solution lines).
+server/
+.env.local
+.env.local.off
+
+# Local build output and keys. The deployed site loads the proving key as parts from
+# Supabase Storage (VITE_ZKEY_PARTS), so the 83 MB local .zkey is not needed.
+build/
+public/circuits/**/*.zkey
+
+# Supabase CLI project (Edge Functions and migrations are deployed with the supabase CLI).
+supabase/
+
+# Editor settings.
+.idea/
