@@ -17,9 +17,11 @@ const FAIL_TEXT: Record<FailReason, string> = {
 interface SidePanelProps {
   tier: Tier;
   onTier: (tier: Tier) => void;
+  practice: boolean;
+  onPractice: (practice: boolean) => void;
   puzzle: Puzzle | null;
   puzzleNumber: number;
-  puzzleCount: number;
+  puzzleCount: number | null;
   state: AttemptState;
   attemptKey: string;
   playerId: string;
@@ -32,27 +34,38 @@ interface SidePanelProps {
 }
 
 export function SidePanel(props: SidePanelProps) {
-  const { tier, onTier, puzzle, state, loadError, engineError, onRetry, onNext } = props;
+  const { tier, onTier, practice, onPractice, puzzle, puzzleCount, state, loadError, engineError, onRetry, onNext } = props;
   const active = state.phase === "Loading" ? null : state;
   const used = active?.playerMovesUci.length ?? 0;
 
   return (
     <aside className="panel">
-      <div className="tiers" role="tablist" aria-label="Difficulty">
-        {TIERS.map((t) => (
-          <button key={t} type="button" role="tab" aria-selected={t === tier} className="tier" onClick={() => onTier(t)}>
-            {TIER_LABEL[t]}
-          </button>
-        ))}
+      <div className="tiers puzzle-modes" role="group" aria-label="Puzzle mode">
+        <button type="button" className="tier" aria-pressed={!practice} onClick={() => onPractice(false)}>
+          Verified puzzles
+        </button>
+        <button type="button" className="tier" aria-pressed={practice} onClick={() => onPractice(true)}>
+          Practice puzzles
+        </button>
       </div>
+
+      {practice && (
+        <div className="tiers" role="tablist" aria-label="Difficulty">
+          {TIERS.map((t) => (
+            <button key={t} type="button" role="tab" aria-selected={t === tier} className="tier" onClick={() => onTier(t)}>
+              {TIER_LABEL[t]}
+            </button>
+          ))}
+        </div>
+      )}
 
       <div className="puzzle-id">
         {puzzle
-          ? `Puzzle ${props.puzzleNumber} of ${props.puzzleCount}`
-          : "Loading puzzles…"}
+          ? `Puzzle ${props.puzzleNumber} of ${puzzleCount}`
+          : puzzleCount === 0 ? "No puzzles available" : "Loading puzzles…"}
       </div>
 
-      <Status state={state} loadError={loadError} engineError={engineError} />
+      {puzzleCount !== 0 && <Status state={state} loadError={loadError} engineError={engineError} />}
 
       {puzzle && (
         <div className="move-summary">
