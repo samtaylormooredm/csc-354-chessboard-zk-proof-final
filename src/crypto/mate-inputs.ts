@@ -1,24 +1,24 @@
-import { Chess } from "chess.js";
+import { Chess, type Move, type Square } from "chess.js";
 
 const MAX_REPLIES = 8; // Must match MateInOne(0, 8).
 const pieceCodes = { p: 1, n: 2, b: 3, r: 4, q: 5, k: 6 };
 
-export function squareIndex(square) {
+export function squareIndex(square: Square) {
   return (Number(square[1]) - 1) * 8 + square.charCodeAt(0) - "a".charCodeAt(0);
 }
 
-function isSpecialMove(move) {
+function isSpecialMove(move: Move) {
   return move.isPromotion() || move.isEnPassant()
     || move.isKingsideCastle() || move.isQueensideCastle();
 }
 
-export function publicMateInputs(fen) {
+export function publicMateInputs(fen: string) {
   const start = new Chess(fen);
   if (start.turn() !== "w") {
     throw new Error("This circuit expects White to move.");
   }
 
-  const board = Array(64).fill(0);
+  const board = new Array(64).fill(0);
   for (const piece of start.board().flat()) {
     if (piece) {
       board[squareIndex(piece.square)] =
@@ -26,7 +26,7 @@ export function publicMateInputs(fen) {
     }
   }
 
-  const replies = new Map();
+  const replies = new Map<number, [number, number]>();
 
   for (const move of start.moves({ verbose: true })) {
     if (isSpecialMove(move)) continue;

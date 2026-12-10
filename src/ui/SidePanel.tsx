@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { commitSolution, isNotImplemented } from "../crypto";
+import { canProveMateInOne, commitSolution, isNotImplemented, proveMateInOne, verifyMateInOne } from "../crypto";
 import type { ActiveAttemptState, AttemptState, FailReason } from "../game/attempt";
 import { canonicalSolution } from "../game/canonical";
 import { moveCap, TIERS, type Puzzle, type Tier } from "../game/types";
@@ -252,6 +252,85 @@ function Outcome({ state, playerId }: { state: Extract<ActiveAttemptState, { pha
             {copied ? "Copied" : "Copy"}
           </button>
         </div>
+      )}
+
+      <ProofPanel state={state} />
+    </div>
+  );
+}
+
+type ProofState =
+  | { kind: "idle" }
+  | { kind: "proving" }
+  | { kind: "verifying"; proof: string; ms: number }
+  | { kind: "done"; proof: string; ms: number; ok: boolean }
+  | { kind: "error"; message: string };
+
+/** Zero-knowledge proof of a mate-in-1 solution. Rendered only for supported one-move mates. */
+function ProofPanel({ state }: { state: Extract<ActiveAttemptState, { phase: "Ended" }> }) {
+  const [proofState, setProofState] = useState<ProofState>({ kind: "idle" });
+  const [copied, setCopied] = useState(false);
+  const { puzzle } = state;
+  const move = state.playerMovesUci[0];
+
+  if (state.result !== "mate" || state.playerMovesUci.length !== 1 || move === undefined) return null;
+  if (!canProveMateInOne(puzzle)) return null;
+  const mateMove = move;
+
+  async function generate() {
+    setProofState({ kind: "proving" });
+    try {
+      const start = performance.now();
+      const proof = await proveMateInOne(puzzle, mateMove);
+      const ms = Math.round(performance.now() - start);
+      const json = JSON.stringify(proof, null, 2);
+      setProofState({ kind: "verifying", proof: json, ms });
+      const ok = await verifyMateInOne(puzzle, proof);
+      setProofState({ kind: "done", proof: json, ms, ok });
+    } catch (err) {
+      setProofState({ kind: "error", message: err instanceof Error ? err.message : String(err) });
+    }
+  }
+
+  async function copy(text: string) {
+    try {
+      await navigator.clipboard.writeText(text);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 1500);
+    } catch {
+      setCopied(false);
+    }
+  }
+
+  return (
+    <div className="canonical proof-panel" data-testid="proof-panel">
+      <p className="outcome-sub">Prove you know the mating move without revealing it.</p>
+
+      {(proofState.kind === "idle" || proofState.kind === "proving" || proofState.kind === "error") && (
+        <button type="button" className="btn btn-wide" onClick={generate} disabled={proofState.kind === "proving"}>
+          {proofState.kind === "proving" ? "Generating proof…" : "Generate proof"}
+        </button>
+      )}
+      {proofState.kind === "proving" && (
+        <p className="outcome-sub">The first proof downloads about 83 MB of proving key, so it can take a while.</p>
+      )}
+      {proofState.kind === "error" && <p className="outcome-error">Proof failed: {proofState.message}</p>}
+
+      {(proofState.kind === "verifying" || proofState.kind === "done") && (
+        <>
+          <p className="outcome-sub" data-testid="proof-result">
+            {proofState.kind === "verifying"
+              ? "Verifying proof…"
+              : proofState.ok
+                ? "Proof verified ✓"
+                : "Verification failed ✗"}
+            {` · generated in ${(proofState.ms / 1000).toFixed(1)} s`}
+          </p>
+          <textarea readOnly rows={6} value={proofState.proof} onFocus={(e) => e.currentTarget.select()} aria-label="Proof" />
+          <button type="button" className="btn btn-wide" onClick={() => copy(proofState.proof)}>
+            {copied ? "Copied" : "Copy"}
+          </button>
+        </>
       )}
     </div>
   );
