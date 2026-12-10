@@ -2,9 +2,13 @@ import { useEffect, useState } from "react";
 import type { Puzzle, Tier } from "../game/types";
 import { AuthPanel } from "./AuthPanel";
 import { Board } from "./Board";
+import { LeaderboardButton } from "./Leaderboard";
 import { SidePanel } from "./SidePanel";
+import { supabase } from "./supabase";
 import { useAttempt } from "./useAttempt";
 import { useAuth } from "./useAuth";
+import { usePlayer } from "./usePlayer";
+import { YourStanding } from "./YourStanding";
 
 const PLAYER_ID = "player1";
 
@@ -40,7 +44,11 @@ export function App() {
   const index = indexByTier[tier];
   const puzzle = puzzles?.[index] ?? null;
   const { state, move, retry, engineError, attemptNumber } = useAttempt(puzzle);
-  const { session } = useAuth();
+  const { session, user } = useAuth();
+  const player = usePlayer(user?.id ?? null);
+  // Bumped after a leaderboard submit so the standing chip and overlay refetch.
+  const [leaderboardVersion, setLeaderboardVersion] = useState(0);
+  const myName = player.player?.display_name ?? null;
 
   // While a new puzzle is loading, `state` can briefly still belong to the previous one.
   const current = state.phase !== "Loading" && state.puzzle === puzzle ? state : null;
@@ -52,6 +60,12 @@ export function App() {
           <span className="brand-mark" aria-hidden="true">♞</span>
           Zero-Knowledge Mate
         </div>
+        {supabase && (
+          <div className="lb-bar">
+            <YourStanding signedIn={user !== null} player={player} version={leaderboardVersion} />
+            <LeaderboardButton version={leaderboardVersion} myName={myName} />
+          </div>
+        )}
         <AuthPanel session={session} />
       </header>
 
@@ -82,6 +96,11 @@ export function App() {
           loadError={loadError}
           engineError={engineError}
           onRetry={retry}
+          leaderboard={
+            supabase
+              ? { canSubmit: user !== null && myName !== null, onSubmitted: () => setLeaderboardVersion((v) => v + 1) }
+              : null
+          }
           onNext={() =>
             setIndexByTier((prev) => ({ ...prev, [tier]: (prev[tier] + 1) % Math.max(puzzles?.length ?? 1, 1) }))
           }
