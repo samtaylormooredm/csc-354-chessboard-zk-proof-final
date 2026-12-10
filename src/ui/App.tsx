@@ -61,12 +61,12 @@ export function App() {
           Zero-Knowledge Mate
         </div>
         {supabase && (
-          <div className="lb-bar">
+          <div className={user ? "lb-bar" : "lb-bar lb-bar-signed-out"}>
             <YourStanding signedIn={user !== null} player={player} version={leaderboardVersion} />
             <LeaderboardButton version={leaderboardVersion} myName={myName} />
+            <AuthPanel session={session} />
           </div>
         )}
-        <AuthPanel session={session} />
       </header>
 
       <main className="layout">

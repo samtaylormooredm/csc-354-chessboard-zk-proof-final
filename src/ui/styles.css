@@ -484,9 +484,8 @@ textarea {
   }
 }
 
-/* Auth panel (top bar, right of the brand) */
+/* Account and leaderboard controls */
 .topbar {
-  /* Let the auth form wrap onto a second row instead of overflowing the fixed-height bar. */
   height: auto;
   min-height: var(--topbar-h);
   flex-wrap: wrap;
@@ -505,7 +504,8 @@ textarea {
   font-size: 13.5px;
 }
 
-.auth .btn {
+.auth .btn,
+.auth-trigger {
   padding: 6px 12px;
   font-size: 13.5px;
 }
@@ -556,8 +556,7 @@ textarea {
 }
 
 @media (max-width: 860px) {
-  .auth,
-  .auth-form {
+  .auth {
     width: 100%;
     justify-content: flex-start;
     margin-left: 0;
@@ -588,11 +587,6 @@ textarea {
   gap: 8px;
   margin-left: auto;
   font-size: 13.5px;
-}
-
-/* The auth panel follows the leaderboard group; keep both on the right. */
-.lb-bar + .auth {
-  margin-left: 0;
 }
 
 .lb-icon-btn {
@@ -789,7 +783,7 @@ textarea {
 }
 
 @media (max-width: 860px) {
-  .lb-bar {
+  .lb-bar:not(.lb-bar-signed-out) {
     width: 100%;
     justify-content: flex-start;
     margin-left: 0;
@@ -822,4 +816,83 @@ textarea {
 /* The dialog itself takes focus (tabIndex -1) when its non-interactive content is clicked. */
 .lb-dialog:focus {
   outline: none;
+}
+
+/* Account dialog */
+.auth-dialog {
+  width: min(400px, calc(100% - 32px));
+  max-height: calc(100% - 32px);
+  padding: 0;
+  background: var(--panel);
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5);
+}
+
+.auth-dialog::backdrop {
+  background: rgba(0, 0, 0, 0.55);
+}
+
+.auth-dialog-body {
+  padding: 20px;
+}
+
+.auth-form {
+  display: grid;
+  gap: 14px;
+}
+
+.auth-form .auth-field {
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.auth-form .auth-field input {
+  width: 100%;
+  padding: 10px 12px;
+  font-size: 16px;
+}
+
+.auth-form .auth-error {
+  max-width: none;
+}
+
+.auth-form .auth-error:empty {
+  margin: -14px 0 0;
+}
+
+.auth-switch {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: baseline;
+  gap: 6px;
+  margin-top: 18px;
+  color: var(--muted);
+  font-size: 13.5px;
+}
+
+.auth-switch-button {
+  padding: 2px 4px;
+  border: 0;
+  border-radius: 3px;
+  background: transparent;
+  color: #B9DAFF;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.auth-switch-button:hover {
+  text-decoration: underline;
+}
+
+.auth-switch-button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.auth-confirmation {
+  margin: 0;
+  color: var(--text);
 }
