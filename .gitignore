@@ -5,4 +5,4 @@ dist
 .DS_Store
 build/
 .idea/
-public/circuits/**/*.zkey
+public/circuits/**/*.zkey.env.local
