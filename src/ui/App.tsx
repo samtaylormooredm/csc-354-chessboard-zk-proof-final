@@ -1,5 +1,6 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 import { canProveMateInOne } from "../crypto";
+import multiProofPositions from "../game/multi-proof-positions.json";
 import type { Puzzle, Tier } from "../game/types";
 import { AuthPanel } from "./AuthPanel";
 import { Board } from "./Board";
@@ -11,45 +12,42 @@ import { useAuth } from "./useAuth";
 import { usePlayer } from "./usePlayer";
 import { YourStanding } from "./YourStanding";
 
-const PLAYER_ID = "player1";
+const multiPuzzles: Record<"medium" | "hard", Puzzle[]> = { medium: [], hard: [] };
+for (const entry of multiProofPositions) {
+  const puzzle = entry.puzzle as Puzzle;
+  if (puzzle.tier !== "easy") multiPuzzles[puzzle.tier].push(puzzle);
+}
 
 export function App() {
-  const [practice, setPractice] = useState(false);
-  const [practiceTier, setPracticeTier] = useState<Tier>("easy");
-  const [verifiedIndex, setVerifiedIndex] = useState(0);
-  const [puzzlesByTier, setPuzzlesByTier] = useState<Partial<Record<Tier, Puzzle[]>>>({});
+  const [tier, setTier] = useState<Tier>("easy");
+  const [easyPuzzles, setEasyPuzzles] = useState<Puzzle[]>();
   const [indexByTier, setIndexByTier] = useState<Record<Tier, number>>({ easy: 0, medium: 0, hard: 0 });
-  const [loadError, setLoadError] = useState<string | null>(null);
+  const [easyLoadError, setEasyLoadError] = useState<string | null>(null);
 
-  const tier = practice ? practiceTier : "easy";
-  const tierPuzzles = puzzlesByTier[tier];
-  const easyPuzzles = puzzlesByTier.easy;
-  const verifiedPuzzles = useMemo(() => easyPuzzles?.filter(canProveMateInOne), [easyPuzzles]);
-  const puzzles = practice ? tierPuzzles : verifiedPuzzles;
-  const puzzleCount = puzzles?.length ?? null;
   useEffect(() => {
-    setLoadError(null);
-    if (tierPuzzles) return;
     let cancelled = false;
-    fetch(`${import.meta.env.BASE_URL}puzzles/${tier}.json`)
+    fetch(`${import.meta.env.BASE_URL}puzzles/easy.json`)
       .then((res) => {
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         return res.json() as Promise<Puzzle[]>;
       })
       .then(
         (list) => {
-          if (!cancelled) setPuzzlesByTier((prev) => ({ ...prev, [tier]: list }));
+          if (!cancelled) setEasyPuzzles(list.filter(canProveMateInOne));
         },
         (err: unknown) => {
-          if (!cancelled) setLoadError(err instanceof Error ? err.message : String(err));
+          if (!cancelled) setEasyLoadError(err instanceof Error ? err.message : String(err));
         },
       );
     return () => {
       cancelled = true;
     };
-  }, [tier, tierPuzzles]);
+  }, []);
 
-  const index = practice ? indexByTier[tier] : verifiedIndex;
+  const puzzles = tier === "easy" ? easyPuzzles : multiPuzzles[tier];
+  const puzzleCount = puzzles?.length ?? null;
+  const loadError = tier === "easy" ? easyLoadError : null;
+  const index = indexByTier[tier];
   const puzzle = puzzles?.[index] ?? null;
   const { state, move, retry, engineError, attemptNumber } = useAttempt(puzzle);
   const { session, user } = useAuth();
@@ -63,11 +61,7 @@ export function App() {
 
   function nextPuzzle() {
     if (!puzzleCount) return;
-    if (practice) {
-      setIndexByTier((prev) => ({ ...prev, [tier]: (prev[tier] + 1) % puzzleCount }));
-    } else {
-      setVerifiedIndex((prev) => (prev + 1) % puzzleCount);
-    }
+    setIndexByTier((prev) => ({ ...prev, [tier]: (prev[tier] + 1) % puzzleCount }));
   }
 
   return (
@@ -105,15 +99,12 @@ export function App() {
 
         <SidePanel
           tier={tier}
-          onTier={setPracticeTier}
-          practice={practice}
-          onPractice={setPractice}
+          onTier={setTier}
           puzzle={puzzle}
           puzzleNumber={index + 1}
           puzzleCount={puzzleCount}
           state={current ?? { phase: "Loading" }}
           attemptKey={`${puzzle?.id ?? ""}:${attemptNumber}`}
-          playerId={PLAYER_ID}
           loadError={loadError}
           engineError={engineError}
           onRetry={retry}

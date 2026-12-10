@@ -1,7 +1,7 @@
 import { useState } from "react";
-import { canProveMateInOne, commitSolution, isNotImplemented, proveMateInOne, verifyMateInOne } from "../crypto";
-import type { ActiveAttemptState, AttemptState, FailReason } from "../game/attempt";
-import { canonicalSolution } from "../game/canonical";
+import { canProveMateInOne, proveMateInOne, verifyMateInOne } from "../crypto";
+import { chessOf, type ActiveAttemptState, type AttemptState, type FailReason } from "../game/attempt";
+import multiProofPositions from "../game/multi-proof-positions.json";
 import { moveCap, TIERS, type Puzzle, type Tier } from "../game/types";
 import { SubmitToLeaderboard, type LeaderboardSubmitProps } from "./SubmitToLeaderboard";
 
@@ -17,14 +17,11 @@ const FAIL_TEXT: Record<FailReason, string> = {
 interface SidePanelProps {
   tier: Tier;
   onTier: (tier: Tier) => void;
-  practice: boolean;
-  onPractice: (practice: boolean) => void;
   puzzle: Puzzle | null;
   puzzleNumber: number;
   puzzleCount: number | null;
   state: AttemptState;
   attemptKey: string;
-  playerId: string;
   loadError: string | null;
   engineError: string | null;
   onRetry: () => void;
@@ -34,30 +31,19 @@ interface SidePanelProps {
 }
 
 export function SidePanel(props: SidePanelProps) {
-  const { tier, onTier, practice, onPractice, puzzle, puzzleCount, state, loadError, engineError, onRetry, onNext } = props;
+  const { tier, onTier, puzzle, puzzleCount, state, loadError, engineError, onRetry, onNext } = props;
   const active = state.phase === "Loading" ? null : state;
   const used = active?.playerMovesUci.length ?? 0;
 
   return (
     <aside className="panel">
-      <div className="tiers puzzle-modes" role="group" aria-label="Puzzle mode">
-        <button type="button" className="tier" aria-pressed={!practice} onClick={() => onPractice(false)}>
-          Verified puzzles
-        </button>
-        <button type="button" className="tier" aria-pressed={practice} onClick={() => onPractice(true)}>
-          Practice puzzles
-        </button>
+      <div className="tiers" role="tablist" aria-label="Difficulty">
+        {TIERS.map((t) => (
+          <button key={t} type="button" role="tab" aria-selected={t === tier} className="tier" onClick={() => onTier(t)}>
+            {TIER_LABEL[t]}
+          </button>
+        ))}
       </div>
-
-      {practice && (
-        <div className="tiers" role="tablist" aria-label="Difficulty">
-          {TIERS.map((t) => (
-            <button key={t} type="button" role="tab" aria-selected={t === tier} className="tier" onClick={() => onTier(t)}>
-              {TIER_LABEL[t]}
-            </button>
-          ))}
-        </div>
-      )}
 
       <div className="puzzle-id">
         {puzzle
@@ -78,7 +64,7 @@ export function SidePanel(props: SidePanelProps) {
       )}
 
       {active?.phase === "Ended" && (
-        <Outcome key={`outcome:${props.attemptKey}`} state={active} playerId={props.playerId} leaderboard={props.leaderboard ?? null} />
+        <Outcome key={`outcome:${props.attemptKey}`} state={active} leaderboard={props.leaderboard ?? null} />
       )}
 
       <div className="actions">
@@ -186,24 +172,9 @@ function MoveList({ state }: { state: ActiveAttemptState | null }) {
   );
 }
 
-type Submission =
-  | { kind: "idle" }
-  | { kind: "pending" }
-  | { kind: "stub"; canonical: string }
-  | { kind: "committed"; commitment: string }
-  | { kind: "error"; message: string };
+type EndedAttempt = Extract<ActiveAttemptState, { phase: "Ended" }>;
 
-function Outcome({
-  state,
-  playerId,
-  leaderboard,
-}: {
-  state: Extract<ActiveAttemptState, { phase: "Ended" }>;
-  playerId: string;
-  leaderboard: LeaderboardSubmitProps | null;
-}) {
-  const [submission, setSubmission] = useState<Submission>({ kind: "idle" });
-  const [copied, setCopied] = useState(false);
+function Outcome({ state, leaderboard }: { state: EndedAttempt; leaderboard: LeaderboardSubmitProps | null }) {
   const { puzzle } = state;
   const used = state.playerMovesUci.length;
 
@@ -216,32 +187,8 @@ function Outcome({
     );
   }
 
-  async function submit() {
-    const canonical = canonicalSolution(puzzle, state.playerMovesUci);
-    setSubmission({ kind: "pending" });
-    try {
-      const { commitment } = await commitSolution(canonical, playerId);
-      setSubmission({ kind: "committed", commitment });
-    } catch (err) {
-      // The crypto module is a stub for now: show what would have been committed.
-      if (isNotImplemented(err)) setSubmission({ kind: "stub", canonical });
-      else setSubmission({ kind: "error", message: err instanceof Error ? err.message : String(err) });
-    }
-  }
-
-  async function copy(text: string) {
-    try {
-      await navigator.clipboard.writeText(text);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 1500);
-    } catch {
-      setCopied(false);
-    }
-  }
-
   const diff = used - puzzle.par;
-  // When the ZK proof panel is shown, it replaces the commitment flow below.
-  const showCommit = !proofAvailable(state);
+  const target = proofTarget(state);
   return (
     <div className="outcome outcome-win">
       <p className="outcome-score" data-testid="score">
@@ -251,36 +198,11 @@ function Outcome({
         </span>
       </p>
 
-      {showCommit && (submission.kind === "idle" || submission.kind === "pending" || submission.kind === "error") && (
-        <button type="button" className="btn btn-primary btn-wide" onClick={submit} disabled={submission.kind === "pending"}>
-          {submission.kind === "pending" ? "Submitting…" : "Submit solution"}
-        </button>
+      {target ? (
+        <ProofPanel puzzle={puzzle} target={target} leaderboard={leaderboard} />
+      ) : (
+        <p className="outcome-sub">This line is outside the proof catalog. Retry for a supported solution.</p>
       )}
-      {showCommit && submission.kind === "error" && <p className="outcome-error">Submit failed: {submission.message}</p>}
-
-      {showCommit && submission.kind === "stub" && (
-        <div className="canonical">
-          <p className="outcome-sub">
-            Commitments are not implemented yet. This is the canonical solution string that will be committed:
-          </p>
-          <textarea readOnly rows={3} value={submission.canonical} onFocus={(e) => e.currentTarget.select()} aria-label="Canonical solution" />
-          <button type="button" className="btn btn-wide" onClick={() => copy(submission.canonical)}>
-            {copied ? "Copied" : "Copy"}
-          </button>
-        </div>
-      )}
-
-      {showCommit && submission.kind === "committed" && (
-        <div className="canonical">
-          <p className="outcome-sub">Solution committed. Commitment:</p>
-          <textarea readOnly rows={3} value={submission.commitment} onFocus={(e) => e.currentTarget.select()} aria-label="Commitment" />
-          <button type="button" className="btn btn-wide" onClick={() => copy(submission.commitment)}>
-            {copied ? "Copied" : "Copy"}
-          </button>
-        </div>
-      )}
-
-      <ProofPanel state={state} leaderboard={leaderboard} />
     </div>
   );
 }
@@ -292,36 +214,49 @@ type ProofState =
   | { kind: "done"; proof: string; ms: number; ok: boolean }
   | { kind: "error"; message: string };
 
-/** Whether ProofPanel renders: a one-move mate on a puzzle the mate-in-1 circuit supports. */
-function proofAvailable(state: Extract<ActiveAttemptState, { phase: "Ended" }>): boolean {
-  return state.result === "mate" && state.playerMovesUci.length === 1 && canProveMateInOne(state.puzzle);
+interface ProofTarget {
+  move: string;
+  preMateFen?: string;
 }
 
-/** Zero-knowledge proof of a mate-in-1 solution. Rendered only for supported one-move mates. */
+function proofTarget(state: EndedAttempt): ProofTarget | null {
+  const { puzzle, playerMovesUci } = state;
+  if (state.result !== "mate" || playerMovesUci.length !== puzzle.par) return null;
+
+  const move = playerMovesUci.at(-1);
+  if (!move) return null;
+
+  const board = chessOf(state);
+  const last = board.undo();
+  if (!last || last.isPromotion() || last.isEnPassant() || last.isKingsideCastle() || last.isQueensideCastle()) return null;
+
+  if (puzzle.tier === "easy") return canProveMateInOne(puzzle) ? { move } : null;
+
+  const supported = multiProofPositions.find((entry) => entry.puzzle.id === puzzle.id);
+  return supported?.preMateFen === board.fen() ? { move, preMateFen: supported.preMateFen } : null;
+}
+
 function ProofPanel({
-  state,
+  puzzle,
+  target,
   leaderboard,
 }: {
-  state: Extract<ActiveAttemptState, { phase: "Ended" }>;
+  puzzle: Puzzle;
+  target: ProofTarget;
   leaderboard: LeaderboardSubmitProps | null;
 }) {
   const [proofState, setProofState] = useState<ProofState>({ kind: "idle" });
   const [copied, setCopied] = useState(false);
-  const { puzzle } = state;
-  const move = state.playerMovesUci[0];
-
-  if (!proofAvailable(state) || move === undefined) return null;
-  const mateMove = move;
 
   async function generate() {
     setProofState({ kind: "proving" });
     try {
       const start = performance.now();
-      const proof = await proveMateInOne(puzzle, mateMove);
+      const proof = await proveMateInOne(puzzle, target.move, target.preMateFen);
       const ms = Math.round(performance.now() - start);
       const json = JSON.stringify(proof, null, 2);
       setProofState({ kind: "verifying", proof: json, ms });
-      const ok = await verifyMateInOne(puzzle, proof);
+      const ok = await verifyMateInOne(puzzle, proof, target.preMateFen);
       setProofState({ kind: "done", proof: json, ms, ok });
     } catch (err) {
       setProofState({ kind: "error", message: err instanceof Error ? err.message : String(err) });
@@ -340,7 +275,11 @@ function ProofPanel({
 
   return (
     <div className="canonical proof-panel" data-testid="proof-panel">
-      <p className="outcome-sub">Prove you know the mating move without revealing it.</p>
+      <p className="outcome-sub">
+        {target.preMateFen
+          ? "The verifier checks the position reached before mate. The final move stays private."
+          : "Prove you know the mating move without revealing it."}
+      </p>
 
       {(proofState.kind === "idle" || proofState.kind === "proving" || proofState.kind === "error") && (
         <button type="button" className="btn btn-wide" onClick={generate} disabled={proofState.kind === "proving"}>

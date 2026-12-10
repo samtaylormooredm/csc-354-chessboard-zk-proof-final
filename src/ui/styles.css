@@ -180,10 +180,6 @@ textarea {
   border-radius: 8px;
 }
 
-.puzzle-modes {
-  grid-template-columns: repeat(2, 1fr);
-}
-
 .tier {
   padding: 8px 0;
   border: 0;
@@ -198,8 +194,7 @@ textarea {
   color: var(--text);
 }
 
-.tier[aria-selected="true"],
-.tier[aria-pressed="true"] {
+.tier[aria-selected="true"] {
   background: var(--panel-raised);
   color: var(--text);
   box-shadow: inset 0 -2px 0 var(--blue);

@@ -1,12 +1,13 @@
 /// Runs mate-in-1 prover off the main thread, so the UI stays responsive.
-/// receives { puzzle, move }. Replies with a proof or a error.
+/// Receives a puzzle, mating move, and optional catalog position.
 
 import { groth16, type Groth16Proof } from "snarkjs";
 import type { Puzzle } from "../game/types";
+import { publicMateInputs } from "./mate-inputs";
 import { moveToCircuitInput, puzzlePublicInputs } from "./mate-in-one";
 
 // so index.ts can use the same types.
-export type ProveRequest = { puzzle: Puzzle; move: string };
+export type ProveRequest = { puzzle: Puzzle; move: string; preMateFen?: string };
 export type ProveResponse =
     | { ok: true; proof: Groth16Proof; ms: number }
     | { ok: false; error: string };
@@ -38,7 +39,9 @@ async function loadZkey(): Promise<string | Uint8Array> {
 ctx.onmessage = async (event: MessageEvent<ProveRequest>) => {
     const startTime = performance.now();
     try {
-        const input = { ...puzzlePublicInputs(event.data.puzzle), ...moveToCircuitInput(event.data.move) };
+        const { puzzle, move, preMateFen } = event.data;
+        const inputs = preMateFen ? publicMateInputs(preMateFen) : puzzlePublicInputs(puzzle);
+        const input = { ...inputs, ...moveToCircuitInput(move) };
         const { proof } = await groth16.fullProve(input, WASM_URL, await loadZkey());
 
         let ms = performance.now() - startTime;
