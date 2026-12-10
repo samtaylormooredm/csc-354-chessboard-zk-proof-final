@@ -72,7 +72,7 @@ interface SubmissionModule {
 }
 
 // Enable when supabase/functions/_shared/submission.ts is implemented (these tests are its spec)
-describe.skip("checkSubmission", () => {
+describe("checkSubmission", () => {
   const fixtures = resolve(ROOT, "supabase/functions/verify-test/fixtures");
   const proof001cr = JSON.parse(readFileSync(resolve(fixtures, "proof.json"), "utf8")) as unknown;
   const puzzles = JSON.parse(readFileSync(resolve(SHARED, "puzzles/easy.json"), "utf8")) as Puzzle[];
