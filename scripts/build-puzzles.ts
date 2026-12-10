@@ -37,10 +37,17 @@ interface Candidate {
   line: string[];
 }
 
-function tierFor(rating: number, themes: ReadonlySet<string>): Tier | null {
-  if (rating < 1400) return themes.has("mateIn2") ? "easy" : null;
-  if (rating < 1900) return themes.has("mateIn3") ? "medium" : null;
-  return themes.has("mateIn4") || themes.has("mateIn5") ? "hard" : null;
+const PAR_BY_TIER: Record<Tier, number> = {
+  easy: 1,
+  medium: 2,
+  hard: 3,
+};
+
+function tierFor(themes: ReadonlySet<string>): Tier | null {
+  if (themes.has("mateIn1")) return "easy";
+  if (themes.has("mateIn2")) return "medium";
+  if (themes.has("mateIn3")) return "hard";
+  return null;
 }
 
 /**
@@ -103,7 +110,7 @@ async function main(): Promise<void> {
     ];
     const rating = Number(ratingS);
     if (!(Number(rdS) < 100 && Number(popS) > 80 && Number(playsS) > 500)) continue;
-    const tier = tierFor(rating, new Set(themesS.split(" ")));
+    const tier = tierFor(new Set(themesS.split(" ")));
     if (!tier) continue;
 
     candidates[tier].push({ id, tier, rating, fen, line: moves.split(" ") });
@@ -117,14 +124,14 @@ async function main(): Promise<void> {
 
   for (const tier of ["easy", "medium", "hard"] as const) {
     // Deterministic choice: plain code-unit order on PuzzleId (no locale involved), then the
-    // first PER_TIER whose Lichess line checks out (legal moves ending in checkmate).
+    // first PER_TIER with a legal checkmate line of the expected length.
     const sorted = candidates[tier].sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
     const chosen: Puzzle[] = [];
     let badLines = 0;
     for (const c of sorted) {
       if (chosen.length === PER_TIER) break;
       const par = parOfLine(c.fen, c.line);
-      if (par === null) {
+      if (par !== PAR_BY_TIER[tier]) {
         badLines++;
         continue;
       }
@@ -145,7 +152,7 @@ async function main(): Promise<void> {
     const out = resolve(ROOT, `public/puzzles/${tier}.json`);
     await writeFile(out, JSON.stringify(chosen, null, 1) + "\n");
     console.log(
-      `${tier}: ${sorted.length} candidates, ${badLines} skipped for a bad line -> wrote ${chosen.length} to ${out}`,
+      `${tier}: ${sorted.length} candidates, ${badLines} skipped for an invalid line or incorrect mate length -> wrote ${chosen.length} to ${out}`,
     );
   }
 

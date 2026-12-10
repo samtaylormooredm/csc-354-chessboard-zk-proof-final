@@ -1,11 +1,11 @@
 [
  {
-  "id": "000Zo",
+  "id": "000rZ",
   "tier": "easy",
-  "rating": 1363,
-  "startFen": "4r3/1k6/pp3r2/1b2P2p/3R1p2/P1R2P2/1P4PP/6K1 w - - 0 35",
-  "setupMove": "e5f6",
-  "par": 2,
+  "rating": 638,
+  "startFen": "2kr1b1r/p1p2pp1/2pqb3/7p/3N2n1/2NPB3/PPP2PPP/R2Q1RK1 w - - 2 13",
+  "setupMove": "d4e6",
+  "par": 1,
   "engine": {
    "engineVersion": "stockfish.js-19.0.1-lite-single",
    "netFile": "nn-61e7af4bb97d.nnue",
@@ -15,12 +15,12 @@
   }
  },
  {
-  "id": "000hf",
+  "id": "001cr",
   "tier": "easy",
-  "rating": 1395,
-  "startFen": "r1bqk2r/pp1nbNp1/2p1p2p/8/2BP4/1PN3P1/P3QP1P/3R1RK1 b kq - 0 19",
-  "setupMove": "e8f7",
-  "par": 2,
+  "rating": 1531,
+  "startFen": "8/3B2pp/p5k1/2p3P1/1p1p1K2/8/1P6/8 b - - 0 38",
+  "setupMove": "c5c4",
+  "par": 1,
   "engine": {
    "engineVersion": "stockfish.js-19.0.1-lite-single",
    "netFile": "nn-61e7af4bb97d.nnue",
@@ -30,582 +30,12 @@
   }
  },
  {
-  "id": "005nD",
-  "tier": "easy",
-  "rating": 1151,
-  "startFen": "3rk2r/2qn1pp1/p1Q1R3/3n3p/8/8/PP4PP/5R1K b k - 0 23",
-  "setupMove": "f7e6",
-  "par": 2,
-  "engine": {
-   "engineVersion": "stockfish.js-19.0.1-lite-single",
-   "netFile": "nn-61e7af4bb97d.nnue",
-   "nodes": 1000000,
-   "hashMb": 16,
-   "threads": 1
-  }
- },
- {
-  "id": "006HV",
-  "tier": "easy",
-  "rating": 1112,
-  "startFen": "1r6/5k2/2p1pNp1/p5Pp/1pQ1P2P/2P4R/KP3P2/3q4 w - - 4 31",
-  "setupMove": "c4c6",
-  "par": 2,
-  "engine": {
-   "engineVersion": "stockfish.js-19.0.1-lite-single",
-   "netFile": "nn-61e7af4bb97d.nnue",
-   "nodes": 1000000,
-   "hashMb": 16,
-   "threads": 1
-  }
- },
- {
-  "id": "009IO",
-  "tier": "easy",
-  "rating": 1178,
-  "startFen": "3rk3/5p1r/p2Np1p1/3bP3/P2n4/8/1P3RPP/5RK1 b - - 4 25",
-  "setupMove": "e8e7",
-  "par": 2,
-  "engine": {
-   "engineVersion": "stockfish.js-19.0.1-lite-single",
-   "netFile": "nn-61e7af4bb97d.nnue",
-   "nodes": 1000000,
-   "hashMb": 16,
-   "threads": 1
-  }
- },
- {
-  "id": "009lk",
-  "tier": "easy",
-  "rating": 915,
-  "startFen": "1R6/6pk/2p4p/3bP2r/5B1P/2P2qP1/P4P1Q/4R1K1 w - - 2 40",
-  "setupMove": "e1e3",
-  "par": 2,
-  "engine": {
-   "engineVersion": "stockfish.js-19.0.1-lite-single",
-   "netFile": "nn-61e7af4bb97d.nnue",
-   "nodes": 1000000,
-   "hashMb": 16,
-   "threads": 1
-  }
- },
- {
-  "id": "009oc",
-  "tier": "easy",
-  "rating": 1193,
-  "startFen": "5Q2/pbp3np/1p1pB1pk/1P6/P3q2P/6K1/8/8 b - - 1 32",
-  "setupMove": "e4e6",
-  "par": 2,
-  "engine": {
-   "engineVersion": "stockfish.js-19.0.1-lite-single",
-   "netFile": "nn-61e7af4bb97d.nnue",
-   "nodes": 1000000,
-   "hashMb": 16,
-   "threads": 1
-  }
- },
- {
-  "id": "009wR",
-  "tier": "easy",
-  "rating": 1250,
-  "startFen": "1R2R3/p7/1p1k3p/1Pb5/P5p1/6P1/5rKP/8 w - - 6 41",
-  "setupMove": "g2h1",
-  "par": 2,
-  "engine": {
-   "engineVersion": "stockfish.js-19.0.1-lite-single",
-   "netFile": "nn-61e7af4bb97d.nnue",
-   "nodes": 1000000,
-   "hashMb": 16,
-   "threads": 1
-  }
- },
- {
-  "id": "00Cfq",
-  "tier": "easy",
-  "rating": 551,
-  "startFen": "6k1/ppR2pp1/4p1p1/4P1N1/3r2P1/1P4K1/P6r/8 b - - 5 30",
-  "setupMove": "h2e2",
-  "par": 2,
-  "engine": {
-   "engineVersion": "stockfish.js-19.0.1-lite-single",
-   "netFile": "nn-61e7af4bb97d.nnue",
-   "nodes": 1000000,
-   "hashMb": 16,
-   "threads": 1
-  }
- },
- {
-  "id": "00CtS",
-  "tier": "easy",
-  "rating": 987,
-  "startFen": "Q5k1/5q2/p2p4/b1p1pr2/P7/6P1/4KP1R/8 b - - 3 38",
-  "setupMove": "g8g7",
-  "par": 2,
-  "engine": {
-   "engineVersion": "stockfish.js-19.0.1-lite-single",
-   "netFile": "nn-61e7af4bb97d.nnue",
-   "nodes": 1000000,
-   "hashMb": 16,
-   "threads": 1
-  }
- },
- {
-  "id": "00J1Y",
-  "tier": "easy",
-  "rating": 1099,
-  "startFen": "1q3r2/p5k1/1p2pbpp/2p2p2/2P1N3/2P2PQP/PP3P2/6RK b - - 2 29",
-  "setupMove": "f5e4",
-  "par": 2,
-  "engine": {
-   "engineVersion": "stockfish.js-19.0.1-lite-single",
-   "netFile": "nn-61e7af4bb97d.nnue",
-   "nodes": 1000000,
-   "hashMb": 16,
-   "threads": 1
-  }
- },
- {
-  "id": "00KYU",
-  "tier": "easy",
-  "rating": 1272,
-  "startFen": "3r4/p2n2kp/1p2Bpp1/2r2N2/4q3/6QP/P5P1/5R1K b - - 1 40",
-  "setupMove": "g7f8",
-  "par": 2,
-  "engine": {
-   "engineVersion": "stockfish.js-19.0.1-lite-single",
-   "netFile": "nn-61e7af4bb97d.nnue",
-   "nodes": 1000000,
-   "hashMb": 16,
-   "threads": 1
-  }
- },
- {
-  "id": "00Keu",
-  "tier": "easy",
-  "rating": 882,
-  "startFen": "R7/1p3kp1/2pK3p/3p1PP1/1r1B2nP/8/1P6/8 b - - 2 39",
-  "setupMove": "b4d4",
-  "par": 2,
-  "engine": {
-   "engineVersion": "stockfish.js-19.0.1-lite-single",
-   "netFile": "nn-61e7af4bb97d.nnue",
-   "nodes": 1000000,
-   "hashMb": 16,
-   "threads": 1
-  }
- },
- {
-  "id": "00LNB",
-  "tier": "easy",
-  "rating": 1115,
-  "startFen": "kr6/1pR4p/p4R2/n2r4/P3p3/4B3/6PP/6K1 b - - 0 38",
-  "setupMove": "d5d3",
-  "par": 2,
-  "engine": {
-   "engineVersion": "stockfish.js-19.0.1-lite-single",
-   "netFile": "nn-61e7af4bb97d.nnue",
-   "nodes": 1000000,
-   "hashMb": 16,
-   "threads": 1
-  }
- },
- {
-  "id": "00MFe",
-  "tier": "easy",
-  "rating": 1238,
-  "startFen": "3r3k/p5pp/2r2q2/2p4Q/8/8/P5PP/3R1R1K b - - 5 29",
-  "setupMove": "d8d1",
-  "par": 2,
-  "engine": {
-   "engineVersion": "stockfish.js-19.0.1-lite-single",
-   "netFile": "nn-61e7af4bb97d.nnue",
-   "nodes": 1000000,
-   "hashMb": 16,
-   "threads": 1
-  }
- },
- {
-  "id": "00MGA",
-  "tier": "easy",
-  "rating": 915,
-  "startFen": "r3r1k1/6b1/p2Nn2p/1P1Qp3/6nq/2P5/1PB2PP1/R1B1R1K1 w - - 1 30",
-  "setupMove": "g2g3",
-  "par": 2,
-  "engine": {
-   "engineVersion": "stockfish.js-19.0.1-lite-single",
-   "netFile": "nn-61e7af4bb97d.nnue",
-   "nodes": 1000000,
-   "hashMb": 16,
-   "threads": 1
-  }
- },
- {
-  "id": "00NUS",
-  "tier": "easy",
-  "rating": 1180,
-  "startFen": "4rk2/pbp2pp1/1p1b4/3P1q2/QPBPN3/1KP2P2/P5r1/R3R3 w - - 0 25",
-  "setupMove": "e4d6",
-  "par": 2,
-  "engine": {
-   "engineVersion": "stockfish.js-19.0.1-lite-single",
-   "netFile": "nn-61e7af4bb97d.nnue",
-   "nodes": 1000000,
-   "hashMb": 16,
-   "threads": 1
-  }
- },
- {
-  "id": "00OCQ",
-  "tier": "easy",
-  "rating": 1187,
-  "startFen": "1rr3k1/5p1p/p5pQ/4p3/4q3/B3P3/PPPR1PPP/2KR4 w - - 6 27",
-  "setupMove": "c2c3",
-  "par": 2,
-  "engine": {
-   "engineVersion": "stockfish.js-19.0.1-lite-single",
-   "netFile": "nn-61e7af4bb97d.nnue",
-   "nodes": 1000000,
-   "hashMb": 16,
-   "threads": 1
-  }
- },
- {
-  "id": "00P6j",
-  "tier": "easy",
-  "rating": 1325,
-  "startFen": "r2n2k1/1bRq1rpp/1p6/3P4/p3Q3/B3P3/PP3PPP/3R2K1 b - - 0 20",
-  "setupMove": "d7c7",
-  "par": 2,
-  "engine": {
-   "engineVersion": "stockfish.js-19.0.1-lite-single",
-   "netFile": "nn-61e7af4bb97d.nnue",
-   "nodes": 1000000,
-   "hashMb": 16,
-   "threads": 1
-  }
- },
- {
-  "id": "00QZ3",
-  "tier": "easy",
-  "rating": 1231,
-  "startFen": "r1bq3r/ppppnkpp/2n5/b5N1/4P3/B1P5/P4PPP/RN1QK2R b KQ - 1 9",
-  "setupMove": "f7f8",
-  "par": 2,
-  "engine": {
-   "engineVersion": "stockfish.js-19.0.1-lite-single",
-   "netFile": "nn-61e7af4bb97d.nnue",
-   "nodes": 1000000,
-   "hashMb": 16,
-   "threads": 1
-  }
- },
- {
-  "id": "00ROK",
-  "tier": "easy",
-  "rating": 1346,
-  "startFen": "5k2/p1p2R2/1r2rp2/3p1Q2/2qP2R1/2P4P/6PK/4q3 b - - 0 33",
-  "setupMove": "f8f7",
-  "par": 2,
-  "engine": {
-   "engineVersion": "stockfish.js-19.0.1-lite-single",
-   "netFile": "nn-61e7af4bb97d.nnue",
-   "nodes": 1000000,
-   "hashMb": 16,
-   "threads": 1
-  }
- },
- {
-  "id": "00SsI",
-  "tier": "easy",
-  "rating": 1137,
-  "startFen": "6R1/p4p1p/2p1pp1k/8/2N5/4b1R1/4K1PP/2q5 b - - 1 29",
-  "setupMove": "e3g5",
-  "par": 2,
-  "engine": {
-   "engineVersion": "stockfish.js-19.0.1-lite-single",
-   "netFile": "nn-61e7af4bb97d.nnue",
-   "nodes": 1000000,
-   "hashMb": 16,
-   "threads": 1
-  }
- },
- {
-  "id": "00Sz9",
-  "tier": "easy",
-  "rating": 1053,
-  "startFen": "1r4k1/p4ppp/4p3/p5n1/4P3/1P1N1PPq/QB3b1P/R5K1 w - - 0 30",
-  "setupMove": "d3f2",
-  "par": 2,
-  "engine": {
-   "engineVersion": "stockfish.js-19.0.1-lite-single",
-   "netFile": "nn-61e7af4bb97d.nnue",
-   "nodes": 1000000,
-   "hashMb": 16,
-   "threads": 1
-  }
- },
- {
-  "id": "00TQf",
-  "tier": "easy",
-  "rating": 1221,
-  "startFen": "4r1k1/p1R1n2p/4N3/5rK1/8/6PP/P3R3/8 w - - 3 46",
-  "setupMove": "g5g4",
-  "par": 2,
-  "engine": {
-   "engineVersion": "stockfish.js-19.0.1-lite-single",
-   "netFile": "nn-61e7af4bb97d.nnue",
-   "nodes": 1000000,
-   "hashMb": 16,
-   "threads": 1
-  }
- },
- {
-  "id": "00Tya",
-  "tier": "easy",
-  "rating": 1115,
-  "startFen": "r4rk1/6pp/1p1Bp3/p7/P1PP4/4nqP1/2QR3P/4R1K1 w - - 1 25",
-  "setupMove": "c2a2",
-  "par": 2,
-  "engine": {
-   "engineVersion": "stockfish.js-19.0.1-lite-single",
-   "netFile": "nn-61e7af4bb97d.nnue",
-   "nodes": 1000000,
-   "hashMb": 16,
-   "threads": 1
-  }
- },
- {
-  "id": "00Us6",
-  "tier": "easy",
-  "rating": 1261,
-  "startFen": "3r1rk1/p3R2p/2p2p2/1pPq4/1n1P1P2/6P1/1B2Q2P/2K1R3 b - - 3 32",
-  "setupMove": "d5b3",
-  "par": 2,
-  "engine": {
-   "engineVersion": "stockfish.js-19.0.1-lite-single",
-   "netFile": "nn-61e7af4bb97d.nnue",
-   "nodes": 1000000,
-   "hashMb": 16,
-   "threads": 1
-  }
- },
- {
-  "id": "00V0G",
-  "tier": "easy",
-  "rating": 1145,
-  "startFen": "8/6P1/5k1K/8/8/3p4/PR6/6r1 w - - 1 49",
-  "setupMove": "b2d2",
-  "par": 2,
-  "engine": {
-   "engineVersion": "stockfish.js-19.0.1-lite-single",
-   "netFile": "nn-61e7af4bb97d.nnue",
-   "nodes": 1000000,
-   "hashMb": 16,
-   "threads": 1
-  }
- },
- {
-  "id": "00VSe",
-  "tier": "easy",
-  "rating": 977,
-  "startFen": "6nr/1pN2ppp/p2Qbk2/2B1p3/3nq3/8/PP2BPPP/5K1R w - - 8 19",
-  "setupMove": "c5d4",
-  "par": 2,
-  "engine": {
-   "engineVersion": "stockfish.js-19.0.1-lite-single",
-   "netFile": "nn-61e7af4bb97d.nnue",
-   "nodes": 1000000,
-   "hashMb": 16,
-   "threads": 1
-  }
- },
- {
-  "id": "00WDP",
-  "tier": "easy",
-  "rating": 1165,
-  "startFen": "1r2kb1r/p4ppp/Q1n5/2qpP1Bb/8/5N1P/P2N1PP1/R4RK1 b k - 2 16",
-  "setupMove": "b8b6",
-  "par": 2,
-  "engine": {
-   "engineVersion": "stockfish.js-19.0.1-lite-single",
-   "netFile": "nn-61e7af4bb97d.nnue",
-   "nodes": 1000000,
-   "hashMb": 16,
-   "threads": 1
-  }
- },
- {
-  "id": "00YbZ",
-  "tier": "easy",
-  "rating": 1360,
-  "startFen": "b6k/8/6p1/4q2p/1Q3r1P/P1N3R1/1PP3PK/8 w - - 3 35",
-  "setupMove": "b4b6",
-  "par": 2,
-  "engine": {
-   "engineVersion": "stockfish.js-19.0.1-lite-single",
-   "netFile": "nn-61e7af4bb97d.nnue",
-   "nodes": 1000000,
-   "hashMb": 16,
-   "threads": 1
-  }
- },
- {
-  "id": "00ZN7",
-  "tier": "easy",
-  "rating": 866,
-  "startFen": "3q2k1/8/Q2p2p1/3P1p1p/1p2P1nP/1Pp5/2P3P1/5R1K w - - 0 36",
-  "setupMove": "e4f5",
-  "par": 2,
-  "engine": {
-   "engineVersion": "stockfish.js-19.0.1-lite-single",
-   "netFile": "nn-61e7af4bb97d.nnue",
-   "nodes": 1000000,
-   "hashMb": 16,
-   "threads": 1
-  }
- },
- {
-  "id": "00Zit",
-  "tier": "easy",
-  "rating": 1199,
-  "startFen": "r3kb1r/ppp2pp1/3p4/1P2p3/2P3pn/2N1P2q/PB1P1P1N/R2Q1RK1 w kq - 0 15",
-  "setupMove": "d1g4",
-  "par": 2,
-  "engine": {
-   "engineVersion": "stockfish.js-19.0.1-lite-single",
-   "netFile": "nn-61e7af4bb97d.nnue",
-   "nodes": 1000000,
-   "hashMb": 16,
-   "threads": 1
-  }
- },
- {
-  "id": "00aCb",
-  "tier": "easy",
-  "rating": 1157,
-  "startFen": "r2q1rk1/pp2bpp1/2p1b2p/3nP3/3PN3/1P1Q3P/P4BP1/1BR2RK1 b - - 4 25",
-  "setupMove": "d5f4",
-  "par": 2,
-  "engine": {
-   "engineVersion": "stockfish.js-19.0.1-lite-single",
-   "netFile": "nn-61e7af4bb97d.nnue",
-   "nodes": 1000000,
-   "hashMb": 16,
-   "threads": 1
-  }
- },
- {
-  "id": "00aDl",
-  "tier": "easy",
-  "rating": 1362,
-  "startFen": "r5k1/1p3p2/2p1ppp1/3p4/2nP4/1QB2B1P/rPP2PP1/qNKR3R w - - 3 22",
-  "setupMove": "f3e2",
-  "par": 2,
-  "engine": {
-   "engineVersion": "stockfish.js-19.0.1-lite-single",
-   "netFile": "nn-61e7af4bb97d.nnue",
-   "nodes": 1000000,
-   "hashMb": 16,
-   "threads": 1
-  }
- },
- {
-  "id": "00dzT",
-  "tier": "easy",
-  "rating": 857,
-  "startFen": "6k1/1Q4p1/p1p4p/3pP3/P3bq2/2N4P/1P4PK/5B2 w - - 1 26",
-  "setupMove": "h2h1",
-  "par": 2,
-  "engine": {
-   "engineVersion": "stockfish.js-19.0.1-lite-single",
-   "netFile": "nn-61e7af4bb97d.nnue",
-   "nodes": 1000000,
-   "hashMb": 16,
-   "threads": 1
-  }
- },
- {
-  "id": "00eAX",
-  "tier": "easy",
-  "rating": 694,
-  "startFen": "6k1/ppprN1pp/8/8/2r5/2P5/P5PP/3R1RK1 b - - 5 26",
-  "setupMove": "d7e7",
-  "par": 2,
-  "engine": {
-   "engineVersion": "stockfish.js-19.0.1-lite-single",
-   "netFile": "nn-61e7af4bb97d.nnue",
-   "nodes": 1000000,
-   "hashMb": 16,
-   "threads": 1
-  }
- },
- {
-  "id": "00eCY",
-  "tier": "easy",
-  "rating": 706,
-  "startFen": "8/6p1/5p1p/R5kP/2b3P1/1r3PK1/8/8 b - - 4 61",
-  "setupMove": "c4d5",
-  "par": 2,
-  "engine": {
-   "engineVersion": "stockfish.js-19.0.1-lite-single",
-   "netFile": "nn-61e7af4bb97d.nnue",
-   "nodes": 1000000,
-   "hashMb": 16,
-   "threads": 1
-  }
- },
- {
-  "id": "00fjN",
-  "tier": "easy",
-  "rating": 1314,
-  "startFen": "r4rk1/pp3p1p/2p3p1/q3bb2/3Pn3/1Q1BPN2/PP2KPPP/2R4R w - - 0 18",
-  "setupMove": "f3e5",
-  "par": 2,
-  "engine": {
-   "engineVersion": "stockfish.js-19.0.1-lite-single",
-   "netFile": "nn-61e7af4bb97d.nnue",
-   "nodes": 1000000,
-   "hashMb": 16,
-   "threads": 1
-  }
- },
- {
-  "id": "00fwM",
-  "tier": "easy",
-  "rating": 1145,
-  "startFen": "Qn1qk2r/p4ppp/2p5/2bn4/4pPb1/2N5/PPPP2PP/R1B1KBNR w KQk - 1 9",
-  "setupMove": "h2h3",
-  "par": 2,
-  "engine": {
-   "engineVersion": "stockfish.js-19.0.1-lite-single",
-   "netFile": "nn-61e7af4bb97d.nnue",
-   "nodes": 1000000,
-   "hashMb": 16,
-   "threads": 1
-  }
- },
- {
-  "id": "00ghH",
-  "tier": "easy",
-  "rating": 689,
-  "startFen": "5r1k/6p1/1Q2pq1p/P4r2/3P4/2P1R3/6PP/4R1K1 w - - 1 39",
-  "setupMove": "d4d5",
-  "par": 2,
-  "engine": {
-   "engineVersion": "stockfish.js-19.0.1-lite-single",
-   "netFile": "nn-61e7af4bb97d.nnue",
-   "nodes": 1000000,
-   "hashMb": 16,
-   "threads": 1
-  }
- },
- {
-  "id": "00hSr",
+  "id": "002HE",
   "tier": "easy",
   "rating": 1119,
-  "startFen": "r4rk1/5p2/1q2pnRP/p2p4/1ppP4/2P1P3/PPQN1P2/2K4R b - - 0 21",
-  "setupMove": "f7g6",
-  "par": 2,
+  "startFen": "1qr2rk1/1p1p1ppp/pB2p1n1/7n/2P1P3/1Q2NP1P/PP2B1Pb/3R1RK1 w - - 1 20",
+  "setupMove": "g1f2",
+  "par": 1,
   "engine": {
    "engineVersion": "stockfish.js-19.0.1-lite-single",
    "netFile": "nn-61e7af4bb97d.nnue",
@@ -615,12 +45,12 @@
   }
  },
  {
-  "id": "00mFI",
+  "id": "002vV",
   "tier": "easy",
-  "rating": 1270,
-  "startFen": "4r2k/2q1r3/2p4Q/p5P1/1p1Pp1P1/2P1N2P/PP6/4bRK1 b - - 0 28",
-  "setupMove": "e7h7",
-  "par": 2,
+  "rating": 511,
+  "startFen": "8/6k1/2R4p/5p1P/5P1K/6P1/8/r7 w - - 2 58",
+  "setupMove": "c6b6",
+  "par": 1,
   "engine": {
    "engineVersion": "stockfish.js-19.0.1-lite-single",
    "netFile": "nn-61e7af4bb97d.nnue",
@@ -630,12 +60,12 @@
   }
  },
  {
-  "id": "00nZE",
+  "id": "003AX",
   "tier": "easy",
-  "rating": 1045,
-  "startFen": "r1b1r1k1/pp1p1p1Q/2n2Bp1/2p1qp2/2B1P3/3P1R2/PPP3PP/R5K1 b - - 0 16",
-  "setupMove": "g8h7",
-  "par": 2,
+  "rating": 1055,
+  "startFen": "2r2rk1/5ppp/bq2p3/p1ppP1N1/Pb1P2P1/1P2P2P/2QN4/2R1K2R b K - 1 18",
+  "setupMove": "c5d4",
+  "par": 1,
   "engine": {
    "engineVersion": "stockfish.js-19.0.1-lite-single",
    "netFile": "nn-61e7af4bb97d.nnue",
@@ -645,12 +75,12 @@
   }
  },
  {
-  "id": "00ouE",
+  "id": "003IX",
   "tier": "easy",
-  "rating": 1392,
-  "startFen": "2r5/2r3k1/1p2pp1p/p2pQ1p1/3P4/4P1P1/PPq2P1R/KR6 w - - 0 30",
-  "setupMove": "e5e6",
-  "par": 2,
+  "rating": 1699,
+  "startFen": "8/3pk3/R7/1R2Pp1p/2PPnKr1/8/8/8 w - - 4 43",
+  "setupMove": "f4f5",
+  "par": 1,
   "engine": {
    "engineVersion": "stockfish.js-19.0.1-lite-single",
    "netFile": "nn-61e7af4bb97d.nnue",
@@ -660,12 +90,12 @@
   }
  },
  {
-  "id": "00qX2",
+  "id": "004JD",
   "tier": "easy",
-  "rating": 1235,
-  "startFen": "1r2r2k/Q1R4p/4q1p1/4Bb2/8/8/PP3PPP/3R2K1 b - - 0 28",
-  "setupMove": "e6e5",
-  "par": 2,
+  "rating": 1307,
+  "startFen": "3r4/R7/2p5/p1P2p2/1p4k1/nP6/P2KNP2/8 w - - 3 41",
+  "setupMove": "d2e3",
+  "par": 1,
   "engine": {
    "engineVersion": "stockfish.js-19.0.1-lite-single",
    "netFile": "nn-61e7af4bb97d.nnue",
@@ -675,12 +105,12 @@
   }
  },
  {
-  "id": "00rNc",
+  "id": "0082f",
   "tier": "easy",
-  "rating": 1370,
-  "startFen": "1q5r/p3kpp1/2Q1p2p/3pP2P/2n3P1/2N2P2/PrP5/K3R1NR w - - 0 26",
-  "setupMove": "g1e2",
-  "par": 2,
+  "rating": 864,
+  "startFen": "r4rk1/2q2ppp/3pp3/4Pb1N/pp6/1B4Q1/PPP3PP/1K1RR3 b - - 0 21",
+  "setupMove": "a4b3",
+  "par": 1,
   "engine": {
    "engineVersion": "stockfish.js-19.0.1-lite-single",
    "netFile": "nn-61e7af4bb97d.nnue",
@@ -690,12 +120,12 @@
   }
  },
  {
-  "id": "00s7Y",
+  "id": "008Nz",
   "tier": "easy",
-  "rating": 982,
-  "startFen": "5rk1/5Rpp/1q1p4/2pB4/6Q1/2b4P/Pr4P1/6K1 b - - 0 29",
-  "setupMove": "f8f7",
-  "par": 2,
+  "rating": 473,
+  "startFen": "6k1/2p2ppp/pnp5/B7/2P3PP/1P1bPPR1/r6r/3R2K1 b - - 1 29",
+  "setupMove": "d3e2",
+  "par": 1,
   "engine": {
    "engineVersion": "stockfish.js-19.0.1-lite-single",
    "netFile": "nn-61e7af4bb97d.nnue",
@@ -705,12 +135,12 @@
   }
  },
  {
-  "id": "00sd6",
+  "id": "008cl",
   "tier": "easy",
-  "rating": 1148,
-  "startFen": "r2brk1Q/pp3pp1/1q1pb1n1/1Bp1p1P1/4P3/P1PPBN2/5P2/1R2K2R b K - 10 26",
-  "setupMove": "g6h8",
-  "par": 2,
+  "rating": 858,
+  "startFen": "r3k2r/ppp2p1p/2n1pp2/7q/2PN2b1/2BP1Pb1/PP2B1P1/R2Q1RK1 w kq - 1 16",
+  "setupMove": "f3g4",
+  "par": 1,
   "engine": {
    "engineVersion": "stockfish.js-19.0.1-lite-single",
    "netFile": "nn-61e7af4bb97d.nnue",
@@ -720,12 +150,12 @@
   }
  },
  {
-  "id": "00sw5",
+  "id": "008rw",
   "tier": "easy",
-  "rating": 1177,
-  "startFen": "3r2k1/1p3pp1/pq1b3p/3P4/P7/3Q1N2/1r3PPP/R2R2K1 w - - 0 23",
-  "setupMove": "a1b1",
-  "par": 2,
+  "rating": 926,
+  "startFen": "rn2kb1r/pp2pppp/2p2n2/4q3/8/2N4Q/PPPPBPPP/R1B1K2R b KQkq - 2 8",
+  "setupMove": "g7g6",
+  "par": 1,
   "engine": {
    "engineVersion": "stockfish.js-19.0.1-lite-single",
    "netFile": "nn-61e7af4bb97d.nnue",
@@ -735,12 +165,12 @@
   }
  },
  {
-  "id": "00vl5",
+  "id": "009J1",
   "tier": "easy",
-  "rating": 1002,
-  "startFen": "5r2/p1k2qpp/2n5/2N1p3/2b5/2P1B3/PP1Q2PP/4R1K1 w - - 5 24",
-  "setupMove": "b2b3",
-  "par": 2,
+  "rating": 1288,
+  "startFen": "rn2k2r/pp2bp1p/2p1pNp1/6B1/5P2/7P/PPP4P/2K1RR2 b - - 3 17",
+  "setupMove": "e8f8",
+  "par": 1,
   "engine": {
    "engineVersion": "stockfish.js-19.0.1-lite-single",
    "netFile": "nn-61e7af4bb97d.nnue",
@@ -750,12 +180,12 @@
   }
  },
  {
-  "id": "00wPZ",
+  "id": "00A9Q",
   "tier": "easy",
-  "rating": 1391,
-  "startFen": "r1b2rk1/ppp2ppp/8/1B1pN3/3bn3/8/PPP2qPP/RNBQR2K w - - 0 12",
-  "setupMove": "e5f3",
-  "par": 2,
+  "rating": 669,
+  "startFen": "2rq1rk1/1p3p1p/p1pn2p1/P2p4/1P1PnP2/3NP3/5PBP/R1Q3RK w - - 2 22",
+  "setupMove": "d3c5",
+  "par": 1,
   "engine": {
    "engineVersion": "stockfish.js-19.0.1-lite-single",
    "netFile": "nn-61e7af4bb97d.nnue",
@@ -765,12 +195,12 @@
   }
  },
  {
-  "id": "00yHW",
+  "id": "00AfZ",
   "tier": "easy",
-  "rating": 947,
-  "startFen": "8/1p4r1/PR6/6pk/8/6PP/6K1/8 b - - 0 40",
-  "setupMove": "b7a6",
-  "par": 2,
+  "rating": 972,
+  "startFen": "2r3kR/Q7/5q2/1brpN3/5Pp1/4P1P1/6K1/1B6 b - - 2 43",
+  "setupMove": "f6h8",
+  "par": 1,
   "engine": {
    "engineVersion": "stockfish.js-19.0.1-lite-single",
    "netFile": "nn-61e7af4bb97d.nnue",
@@ -780,12 +210,12 @@
   }
  },
  {
-  "id": "00zNz",
+  "id": "00CWE",
   "tier": "easy",
-  "rating": 1080,
-  "startFen": "r1bqk2r/pp1np1bp/2p3p1/3pNB2/3P1B2/4P3/PPP2PPP/R2QK2R b KQkq - 0 10",
-  "setupMove": "g6f5",
-  "par": 2,
+  "rating": 1470,
+  "startFen": "3r4/1p4p1/2pBkbBp/p1P5/3rp3/P7/1PK2P2/4R3 b - - 1 31",
+  "setupMove": "e6d5",
+  "par": 1,
   "engine": {
    "engineVersion": "stockfish.js-19.0.1-lite-single",
    "netFile": "nn-61e7af4bb97d.nnue",
@@ -795,12 +225,12 @@
   }
  },
  {
-  "id": "00zVd",
+  "id": "00EDa",
   "tier": "easy",
-  "rating": 676,
-  "startFen": "3rkbnr/1pp3pp/p4p2/4N3/4b3/8/PPP2PPP/RNB1R1K1 w k - 0 11",
-  "setupMove": "e1e4",
-  "par": 2,
+  "rating": 794,
+  "startFen": "r1bk3r/ppp1np1p/3p2pP/1N2P1q1/2BP1n2/8/PPP3P1/R1BQ2KR w - - 1 14",
+  "setupMove": "e5d6",
+  "par": 1,
   "engine": {
    "engineVersion": "stockfish.js-19.0.1-lite-single",
    "netFile": "nn-61e7af4bb97d.nnue",
@@ -810,12 +240,12 @@
   }
  },
  {
-  "id": "0198M",
+  "id": "00FH6",
   "tier": "easy",
-  "rating": 942,
-  "startFen": "6rk/p1N2R1p/1n1Q4/2p1p3/8/7P/PPP3P1/4q2K w - - 1 33",
-  "setupMove": "h1h2",
-  "par": 2,
+  "rating": 1004,
+  "startFen": "r6r/1q2bpk1/7p/p1p1pPpn/Pp2P1nP/1P1B1N2/2P3P1/2BRR1QK w - - 7 30",
+  "setupMove": "c1b2",
+  "par": 1,
   "engine": {
    "engineVersion": "stockfish.js-19.0.1-lite-single",
    "netFile": "nn-61e7af4bb97d.nnue",
@@ -825,12 +255,12 @@
   }
  },
  {
-  "id": "01EMd",
+  "id": "00FHX",
   "tier": "easy",
-  "rating": 1347,
-  "startFen": "r6k/4q1pp/1n1pBp2/2p1nP2/1p2R2Q/1P5P/r5P1/2B1R1K1 b - - 6 31",
-  "setupMove": "b6d7",
-  "par": 2,
+  "rating": 473,
+  "startFen": "2r3k1/5p1p/4pP2/3p3P/8/5P2/p1b3P1/2R3K1 b - - 0 30",
+  "setupMove": "c2b1",
+  "par": 1,
   "engine": {
    "engineVersion": "stockfish.js-19.0.1-lite-single",
    "netFile": "nn-61e7af4bb97d.nnue",
@@ -840,12 +270,12 @@
   }
  },
  {
-  "id": "01EUl",
+  "id": "00GY4",
   "tier": "easy",
-  "rating": 1350,
-  "startFen": "r2qk2r/ppp2pp1/2p2n2/7p/3bP1b1/2N3Q1/PPP2PPP/R1B1KB1R w KQkq - 0 9",
-  "setupMove": "h2h3",
-  "par": 2,
+  "rating": 1215,
+  "startFen": "3k2r1/pR5R/3r4/4p1q1/7Q/3Pn1PP/PP5K/8 b - - 0 27",
+  "setupMove": "g5h4",
+  "par": 1,
   "engine": {
    "engineVersion": "stockfish.js-19.0.1-lite-single",
    "netFile": "nn-61e7af4bb97d.nnue",
@@ -855,12 +285,12 @@
   }
  },
  {
-  "id": "01GBu",
+  "id": "00H1C",
   "tier": "easy",
-  "rating": 1233,
-  "startFen": "5r1k/3p2bp/p4pp1/qp1br3/4P3/1Q4B1/PP2RPPP/4R1K1 w - - 0 23",
-  "setupMove": "e4d5",
-  "par": 2,
+  "rating": 1239,
+  "startFen": "r3r3/1kpRnqpp/p4p2/Qp2P2P/1N6/4Pb2/PPP3P1/2K2R2 b - - 0 22",
+  "setupMove": "e7c6",
+  "par": 1,
   "engine": {
    "engineVersion": "stockfish.js-19.0.1-lite-single",
    "netFile": "nn-61e7af4bb97d.nnue",
@@ -870,537 +300,12 @@
   }
  },
  {
-  "id": "01Gqt",
-  "tier": "easy",
-  "rating": 1369,
-  "startFen": "4Q3/6bk/6pp/pp6/8/3qBP1P/PP6/K1R5 w - - 0 37",
-  "setupMove": "a2a3",
-  "par": 2,
-  "engine": {
-   "engineVersion": "stockfish.js-19.0.1-lite-single",
-   "netFile": "nn-61e7af4bb97d.nnue",
-   "nodes": 1000000,
-   "hashMb": 16,
-   "threads": 1
-  }
- },
- {
-  "id": "01I0q",
-  "tier": "easy",
-  "rating": 785,
-  "startFen": "2k2n1r/prp3pp/8/Q1RP4/2N1Pq2/P7/1P3PPP/5RK1 w - - 3 28",
-  "setupMove": "f1c1",
-  "par": 2,
-  "engine": {
-   "engineVersion": "stockfish.js-19.0.1-lite-single",
-   "netFile": "nn-61e7af4bb97d.nnue",
-   "nodes": 1000000,
-   "hashMb": 16,
-   "threads": 1
-  }
- },
- {
-  "id": "01IFU",
-  "tier": "easy",
-  "rating": 1105,
-  "startFen": "r1b2rk1/pp3pp1/3b3p/3Bn3/P2N1q2/2P4P/1P3PP1/RN1Q1RK1 w - - 1 17",
-  "setupMove": "d4e2",
-  "par": 2,
-  "engine": {
-   "engineVersion": "stockfish.js-19.0.1-lite-single",
-   "netFile": "nn-61e7af4bb97d.nnue",
-   "nodes": 1000000,
-   "hashMb": 16,
-   "threads": 1
-  }
- },
- {
-  "id": "01IFr",
-  "tier": "easy",
-  "rating": 1011,
-  "startFen": "6Rk/pp6/1bpN3p/4P1p1/7q/3Q3P/PP4P1/7K b - - 0 28",
-  "setupMove": "h8g8",
-  "par": 2,
-  "engine": {
-   "engineVersion": "stockfish.js-19.0.1-lite-single",
-   "netFile": "nn-61e7af4bb97d.nnue",
-   "nodes": 1000000,
-   "hashMb": 16,
-   "threads": 1
-  }
- },
- {
-  "id": "01Ie5",
-  "tier": "easy",
-  "rating": 943,
-  "startFen": "8/3R3p/6pk/5p2/5PP1/1r5P/r2B1K2/8 b - - 0 46",
-  "setupMove": "b3b2",
-  "par": 2,
-  "engine": {
-   "engineVersion": "stockfish.js-19.0.1-lite-single",
-   "netFile": "nn-61e7af4bb97d.nnue",
-   "nodes": 1000000,
-   "hashMb": 16,
-   "threads": 1
-  }
- },
- {
-  "id": "01IvQ",
-  "tier": "easy",
-  "rating": 1099,
-  "startFen": "8/2rN1pk1/2P4p/pB6/1b4RP/5K2/8/4r3 b - - 4 44",
-  "setupMove": "g7h7",
-  "par": 2,
-  "engine": {
-   "engineVersion": "stockfish.js-19.0.1-lite-single",
-   "netFile": "nn-61e7af4bb97d.nnue",
-   "nodes": 1000000,
-   "hashMb": 16,
-   "threads": 1
-  }
- },
- {
-  "id": "01J3q",
-  "tier": "easy",
-  "rating": 1180,
-  "startFen": "r3r1k1/ppq1ppb1/2p3nN/2Pp3p/3Pn2N/1P2P2P/PB3QP1/R4RK1 b - - 9 23",
-  "setupMove": "g7h6",
-  "par": 2,
-  "engine": {
-   "engineVersion": "stockfish.js-19.0.1-lite-single",
-   "netFile": "nn-61e7af4bb97d.nnue",
-   "nodes": 1000000,
-   "hashMb": 16,
-   "threads": 1
-  }
- },
- {
-  "id": "01LGs",
-  "tier": "easy",
-  "rating": 1284,
-  "startFen": "4rr2/ppp2q1k/3p2p1/2bP4/4RPP1/1RBQ4/P6P/7K b - - 0 32",
-  "setupMove": "e8e4",
-  "par": 2,
-  "engine": {
-   "engineVersion": "stockfish.js-19.0.1-lite-single",
-   "netFile": "nn-61e7af4bb97d.nnue",
-   "nodes": 1000000,
-   "hashMb": 16,
-   "threads": 1
-  }
- },
- {
-  "id": "01LO7",
-  "tier": "easy",
-  "rating": 1089,
-  "startFen": "r3r1k1/1pqb1p1p/4p1nQ/p1bp3N/3p4/P2B1P2/1PP2P1P/R3R1K1 b - - 0 17",
-  "setupMove": "c5f8",
-  "par": 2,
-  "engine": {
-   "engineVersion": "stockfish.js-19.0.1-lite-single",
-   "netFile": "nn-61e7af4bb97d.nnue",
-   "nodes": 1000000,
-   "hashMb": 16,
-   "threads": 1
-  }
- },
- {
-  "id": "01LlS",
-  "tier": "easy",
-  "rating": 887,
-  "startFen": "4rrk1/ppp1qppp/8/6N1/4N1P1/b2Q3P/P4P2/1R4K1 b - - 0 24",
-  "setupMove": "h7h6",
-  "par": 2,
-  "engine": {
-   "engineVersion": "stockfish.js-19.0.1-lite-single",
-   "netFile": "nn-61e7af4bb97d.nnue",
-   "nodes": 1000000,
-   "hashMb": 16,
-   "threads": 1
-  }
- },
- {
-  "id": "01NfS",
-  "tier": "easy",
-  "rating": 1172,
-  "startFen": "r3k2r/pp2bppp/2pQ4/2Bn4/6P1/3P4/PPP4P/1K2R1Nq b kq - 3 19",
-  "setupMove": "a8d8",
-  "par": 2,
-  "engine": {
-   "engineVersion": "stockfish.js-19.0.1-lite-single",
-   "netFile": "nn-61e7af4bb97d.nnue",
-   "nodes": 1000000,
-   "hashMb": 16,
-   "threads": 1
-  }
- },
- {
-  "id": "01OgB",
-  "tier": "easy",
-  "rating": 904,
-  "startFen": "r3r1k1/1ppQ1pp1/1p5p/1P6/3P4/2P5/3B1PPP/5qK1 w - - 0 22",
-  "setupMove": "g1f1",
-  "par": 2,
-  "engine": {
-   "engineVersion": "stockfish.js-19.0.1-lite-single",
-   "netFile": "nn-61e7af4bb97d.nnue",
-   "nodes": 1000000,
-   "hashMb": 16,
-   "threads": 1
-  }
- },
- {
-  "id": "01Pe4",
-  "tier": "easy",
-  "rating": 1133,
-  "startFen": "r2qkb1r/1b3ppp/p1p1p3/2ppN3/4nPP1/1P2P3/PBPP3P/RN1QK2R w KQkq - 2 10",
-  "setupMove": "d2d3",
-  "par": 2,
-  "engine": {
-   "engineVersion": "stockfish.js-19.0.1-lite-single",
-   "netFile": "nn-61e7af4bb97d.nnue",
-   "nodes": 1000000,
-   "hashMb": 16,
-   "threads": 1
-  }
- },
- {
-  "id": "01QTc",
-  "tier": "easy",
-  "rating": 804,
-  "startFen": "R1b3k1/4pp1p/3p2p1/2pP4/2P1PP2/2Q2B1P/5qPK/1r6 b - - 9 27",
-  "setupMove": "h7h5",
-  "par": 2,
-  "engine": {
-   "engineVersion": "stockfish.js-19.0.1-lite-single",
-   "netFile": "nn-61e7af4bb97d.nnue",
-   "nodes": 1000000,
-   "hashMb": 16,
-   "threads": 1
-  }
- },
- {
-  "id": "01QgT",
-  "tier": "easy",
-  "rating": 931,
-  "startFen": "8/8/p1pk1R2/1pp1rp2/8/1P1K4/P1P5/8 b - - 1 36",
-  "setupMove": "d6d5",
-  "par": 2,
-  "engine": {
-   "engineVersion": "stockfish.js-19.0.1-lite-single",
-   "netFile": "nn-61e7af4bb97d.nnue",
-   "nodes": 1000000,
-   "hashMb": 16,
-   "threads": 1
-  }
- },
- {
-  "id": "01Qwv",
-  "tier": "easy",
-  "rating": 988,
-  "startFen": "5rk1/p3Q1pp/2p5/3q4/4p1B1/6PP/4P1K1/8 b - - 3 31",
-  "setupMove": "d5d1",
-  "par": 2,
-  "engine": {
-   "engineVersion": "stockfish.js-19.0.1-lite-single",
-   "netFile": "nn-61e7af4bb97d.nnue",
-   "nodes": 1000000,
-   "hashMb": 16,
-   "threads": 1
-  }
- },
- {
-  "id": "01TEE",
-  "tier": "easy",
-  "rating": 1039,
-  "startFen": "2r1r1k1/pp2bppp/1q3n2/4B3/4N3/1P3Q2/P5PP/3R1R1K b - - 4 18",
-  "setupMove": "f6e4",
-  "par": 2,
-  "engine": {
-   "engineVersion": "stockfish.js-19.0.1-lite-single",
-   "netFile": "nn-61e7af4bb97d.nnue",
-   "nodes": 1000000,
-   "hashMb": 16,
-   "threads": 1
-  }
- },
- {
-  "id": "01Vnj",
-  "tier": "easy",
-  "rating": 1026,
-  "startFen": "6r1/5p1k/p3pBP1/2Pp2Q1/q1pP3P/P4P2/5K2/8 b - - 0 33",
-  "setupMove": "g8g6",
-  "par": 2,
-  "engine": {
-   "engineVersion": "stockfish.js-19.0.1-lite-single",
-   "netFile": "nn-61e7af4bb97d.nnue",
-   "nodes": 1000000,
-   "hashMb": 16,
-   "threads": 1
-  }
- },
- {
-  "id": "01VxT",
-  "tier": "easy",
-  "rating": 713,
-  "startFen": "5rk1/R4p1p/4p1p1/4P3/P2PNn2/7P/1r3PP1/3R1K2 w - - 2 30",
-  "setupMove": "d1d2",
-  "par": 2,
-  "engine": {
-   "engineVersion": "stockfish.js-19.0.1-lite-single",
-   "netFile": "nn-61e7af4bb97d.nnue",
-   "nodes": 1000000,
-   "hashMb": 16,
-   "threads": 1
-  }
- },
- {
-  "id": "01WoU",
-  "tier": "easy",
-  "rating": 1133,
-  "startFen": "6k1/1p4pp/p3r3/2b1r3/5N2/2P5/PP2n1PP/2B1RR1K w - - 4 26",
-  "setupMove": "f4e6",
-  "par": 2,
-  "engine": {
-   "engineVersion": "stockfish.js-19.0.1-lite-single",
-   "netFile": "nn-61e7af4bb97d.nnue",
-   "nodes": 1000000,
-   "hashMb": 16,
-   "threads": 1
-  }
- },
- {
-  "id": "01Xzx",
-  "tier": "easy",
-  "rating": 1112,
-  "startFen": "3r2k1/1Rp1qpp1/7p/8/5Q2/1PP5/5PPP/3r1RK1 w - - 5 26",
-  "setupMove": "b7c7",
-  "par": 2,
-  "engine": {
-   "engineVersion": "stockfish.js-19.0.1-lite-single",
-   "netFile": "nn-61e7af4bb97d.nnue",
-   "nodes": 1000000,
-   "hashMb": 16,
-   "threads": 1
-  }
- },
- {
-  "id": "01Yqt",
-  "tier": "easy",
-  "rating": 1258,
-  "startFen": "8/2p5/3b2kp/3p2p1/P3p1K1/1P2R2P/1B4P1/8 w - - 2 36",
-  "setupMove": "h3h4",
-  "par": 2,
-  "engine": {
-   "engineVersion": "stockfish.js-19.0.1-lite-single",
-   "netFile": "nn-61e7af4bb97d.nnue",
-   "nodes": 1000000,
-   "hashMb": 16,
-   "threads": 1
-  }
- },
- {
-  "id": "01awh",
-  "tier": "easy",
-  "rating": 1156,
-  "startFen": "3r3k/pQ2b1pp/8/8/2p2q1n/2B2p2/PP3P1P/1K4NN w - - 0 27",
-  "setupMove": "b7e7",
-  "par": 2,
-  "engine": {
-   "engineVersion": "stockfish.js-19.0.1-lite-single",
-   "netFile": "nn-61e7af4bb97d.nnue",
-   "nodes": 1000000,
-   "hashMb": 16,
-   "threads": 1
-  }
- },
- {
-  "id": "01b3S",
-  "tier": "easy",
-  "rating": 1341,
-  "startFen": "r2q1r1k/4b1p1/p3b2p/4B1pQ/2p1P3/1P1p3P/P2P1P2/2KR2R1 b - - 0 22",
-  "setupMove": "c4b3",
-  "par": 2,
-  "engine": {
-   "engineVersion": "stockfish.js-19.0.1-lite-single",
-   "netFile": "nn-61e7af4bb97d.nnue",
-   "nodes": 1000000,
-   "hashMb": 16,
-   "threads": 1
-  }
- },
- {
-  "id": "01czg",
-  "tier": "easy",
-  "rating": 791,
-  "startFen": "4kr2/p3n3/2p4Q/2PpP1N1/2pB1p2/q1P5/1r3PPP/1R4K1 w - - 0 29",
-  "setupMove": "b1b2",
-  "par": 2,
-  "engine": {
-   "engineVersion": "stockfish.js-19.0.1-lite-single",
-   "netFile": "nn-61e7af4bb97d.nnue",
-   "nodes": 1000000,
-   "hashMb": 16,
-   "threads": 1
-  }
- },
- {
-  "id": "01ehq",
-  "tier": "easy",
-  "rating": 1381,
-  "startFen": "2kr3r/1bpp1ppp/1b4q1/p3Pn2/PpN5/1BpP1P2/1P1BQ1PP/R4R1K w - - 0 18",
-  "setupMove": "b2c3",
-  "par": 2,
-  "engine": {
-   "engineVersion": "stockfish.js-19.0.1-lite-single",
-   "netFile": "nn-61e7af4bb97d.nnue",
-   "nodes": 1000000,
-   "hashMb": 16,
-   "threads": 1
-  }
- },
- {
-  "id": "01f0q",
-  "tier": "easy",
-  "rating": 1101,
-  "startFen": "r4rk1/ppp1qpp1/1nn1b2p/2b1p3/4N3/2PQ1N1P/PPB2PP1/R1B2RK1 b - - 7 14",
-  "setupMove": "a8d8",
-  "par": 2,
-  "engine": {
-   "engineVersion": "stockfish.js-19.0.1-lite-single",
-   "netFile": "nn-61e7af4bb97d.nnue",
-   "nodes": 1000000,
-   "hashMb": 16,
-   "threads": 1
-  }
- },
- {
-  "id": "01hmS",
-  "tier": "easy",
-  "rating": 1162,
-  "startFen": "r4rk1/p4ppp/Q7/3pb3/1B1Np2q/P3P3/4BPK1/1RR5 w - - 3 26",
-  "setupMove": "b4f8",
-  "par": 2,
-  "engine": {
-   "engineVersion": "stockfish.js-19.0.1-lite-single",
-   "netFile": "nn-61e7af4bb97d.nnue",
-   "nodes": 1000000,
-   "hashMb": 16,
-   "threads": 1
-  }
- },
- {
-  "id": "01jao",
-  "tier": "easy",
-  "rating": 1314,
-  "startFen": "2kr3r/ppp2ppp/2nbp3/6B1/P2P2n1/2N2N1q/1PP1BP2/R2QR1K1 w - - 2 14",
-  "setupMove": "e2f1",
-  "par": 2,
-  "engine": {
-   "engineVersion": "stockfish.js-19.0.1-lite-single",
-   "netFile": "nn-61e7af4bb97d.nnue",
-   "nodes": 1000000,
-   "hashMb": 16,
-   "threads": 1
-  }
- },
- {
-  "id": "01l8L",
-  "tier": "easy",
-  "rating": 967,
-  "startFen": "3r2rk/1pq2pp1/p2pbR1p/8/8/3B4/PPPQ1PPP/3R2K1 b - - 1 24",
-  "setupMove": "c7e7",
-  "par": 2,
-  "engine": {
-   "engineVersion": "stockfish.js-19.0.1-lite-single",
-   "netFile": "nn-61e7af4bb97d.nnue",
-   "nodes": 1000000,
-   "hashMb": 16,
-   "threads": 1
-  }
- },
- {
-  "id": "01m5k",
-  "tier": "easy",
-  "rating": 1268,
-  "startFen": "4r1k1/pp2rp1p/5Rp1/1q6/8/1P4Q1/P4PPP/5RK1 w - - 1 22",
-  "setupMove": "a2a4",
-  "par": 2,
-  "engine": {
-   "engineVersion": "stockfish.js-19.0.1-lite-single",
-   "netFile": "nn-61e7af4bb97d.nnue",
-   "nodes": 1000000,
-   "hashMb": 16,
-   "threads": 1
-  }
- },
- {
-  "id": "01mxD",
-  "tier": "easy",
-  "rating": 1147,
-  "startFen": "rn3rk1/p1b2ppp/1p1qp3/3p2n1/1P1P4/PN1QPN2/5PPP/R3BRK1 w - - 6 17",
-  "setupMove": "b4b5",
-  "par": 2,
-  "engine": {
-   "engineVersion": "stockfish.js-19.0.1-lite-single",
-   "netFile": "nn-61e7af4bb97d.nnue",
-   "nodes": 1000000,
-   "hashMb": 16,
-   "threads": 1
-  }
- },
- {
-  "id": "01q3y",
-  "tier": "easy",
-  "rating": 1151,
-  "startFen": "rnb2r2/ppp2B1k/3p3p/2b4Q/4P3/3P4/PP1NKPPP/q7 b - - 0 14",
-  "setupMove": "a1b2",
-  "par": 2,
-  "engine": {
-   "engineVersion": "stockfish.js-19.0.1-lite-single",
-   "netFile": "nn-61e7af4bb97d.nnue",
-   "nodes": 1000000,
-   "hashMb": 16,
-   "threads": 1
-  }
- },
- {
-  "id": "01rGp",
-  "tier": "easy",
-  "rating": 843,
-  "startFen": "1r6/5pkp/6p1/8/8/8/1pR2PPP/rR4K1 w - - 2 39",
-  "setupMove": "c2b2",
-  "par": 2,
-  "engine": {
-   "engineVersion": "stockfish.js-19.0.1-lite-single",
-   "netFile": "nn-61e7af4bb97d.nnue",
-   "nodes": 1000000,
-   "hashMb": 16,
-   "threads": 1
-  }
- },
- {
-  "id": "01srl",
-  "tier": "easy",
-  "rating": 801,
-  "startFen": "2r1r3/pQ5p/5kp1/1P6/P7/8/5PPP/4R1K1 w - - 1 34",
-  "setupMove": "e1e8",
-  "par": 2,
-  "engine": {
-   "engineVersion": "stockfish.js-19.0.1-lite-single",
-   "netFile": "nn-61e7af4bb97d.nnue",
-   "nodes": 1000000,
-   "hashMb": 16,
-   "threads": 1
-  }
- },
- {
-  "id": "01tol",
+  "id": "00HXr",
   "tier": "easy",
   "rating": 1386,
-  "startFen": "4nrk1/2pR2pp/5p2/p7/P5QP/1q6/1B4P1/1K6 b - - 1 27",
-  "setupMove": "f6f5",
-  "par": 2,
+  "startFen": "2k4r/Q1p2pp1/5n2/3rNq2/4p2p/6Pb/PPP1BP1P/R3R1K1 b - - 1 22",
+  "setupMove": "h4g3",
+  "par": 1,
   "engine": {
    "engineVersion": "stockfish.js-19.0.1-lite-single",
    "netFile": "nn-61e7af4bb97d.nnue",
@@ -1410,12 +315,12 @@
   }
  },
  {
-  "id": "01tyT",
+  "id": "00Hk4",
   "tier": "easy",
-  "rating": 1338,
-  "startFen": "8/5p2/3Q4/6pk/PP4qp/6P1/5PKP/8 w - - 2 48",
-  "setupMove": "d6c5",
-  "par": 2,
+  "rating": 821,
+  "startFen": "5rk1/p4ppp/4p3/1Q6/1P1BN1b1/8/Pq3PPP/R1r1KB1R w KQ - 2 18",
+  "setupMove": "a1c1",
+  "par": 1,
   "engine": {
    "engineVersion": "stockfish.js-19.0.1-lite-single",
    "netFile": "nn-61e7af4bb97d.nnue",
@@ -1425,12 +330,162 @@
   }
  },
  {
-  "id": "01w3s",
+  "id": "00HnR",
   "tier": "easy",
-  "rating": 1154,
-  "startFen": "r4r1k/ppp1q1pp/6N1/5Q2/2B5/2P5/P1P2PPP/2KR4 b - - 2 21",
+  "rating": 769,
+  "startFen": "q5kr/p4p2/3Bb1p1/4p2p/5n2/2P5/P1Q2PPP/3R1RK1 w - - 4 21",
+  "setupMove": "d6e5",
+  "par": 1,
+  "engine": {
+   "engineVersion": "stockfish.js-19.0.1-lite-single",
+   "netFile": "nn-61e7af4bb97d.nnue",
+   "nodes": 1000000,
+   "hashMb": 16,
+   "threads": 1
+  }
+ },
+ {
+  "id": "00HoG",
+  "tier": "easy",
+  "rating": 1423,
+  "startFen": "5r1k/5r2/2b2RQp/1p1p2p1/1q4P1/8/8/1B3R1K b - - 0 36",
+  "setupMove": "f7f6",
+  "par": 1,
+  "engine": {
+   "engineVersion": "stockfish.js-19.0.1-lite-single",
+   "netFile": "nn-61e7af4bb97d.nnue",
+   "nodes": 1000000,
+   "hashMb": 16,
+   "threads": 1
+  }
+ },
+ {
+  "id": "00Hut",
+  "tier": "easy",
+  "rating": 1189,
+  "startFen": "r4rk1/4p1bp/3p2p1/q1pP1P2/4QP2/4B3/1p5P/1BKR3R w - - 0 22",
+  "setupMove": "c1c2",
+  "par": 1,
+  "engine": {
+   "engineVersion": "stockfish.js-19.0.1-lite-single",
+   "netFile": "nn-61e7af4bb97d.nnue",
+   "nodes": 1000000,
+   "hashMb": 16,
+   "threads": 1
+  }
+ },
+ {
+  "id": "00Hxb",
+  "tier": "easy",
+  "rating": 1125,
+  "startFen": "1rbr1k2/p4ppp/2B5/2pR1NP1/2P5/P7/7P/4R1K1 b - - 0 27",
+  "setupMove": "d8d5",
+  "par": 1,
+  "engine": {
+   "engineVersion": "stockfish.js-19.0.1-lite-single",
+   "netFile": "nn-61e7af4bb97d.nnue",
+   "nodes": 1000000,
+   "hashMb": 16,
+   "threads": 1
+  }
+ },
+ {
+  "id": "00IPp",
+  "tier": "easy",
+  "rating": 1514,
+  "startFen": "4Q3/6pk/p3p2p/5p2/1p1P2P1/4q2P/2B1n2B/7K w - - 0 35",
+  "setupMove": "g4f5",
+  "par": 1,
+  "engine": {
+   "engineVersion": "stockfish.js-19.0.1-lite-single",
+   "netFile": "nn-61e7af4bb97d.nnue",
+   "nodes": 1000000,
+   "hashMb": 16,
+   "threads": 1
+  }
+ },
+ {
+  "id": "00KgR",
+  "tier": "easy",
+  "rating": 782,
+  "startFen": "5r1k/1pq3p1/2p2P1p/3pPQ2/1p1P4/7P/1rB4K/5R2 b - - 1 35",
+  "setupMove": "f8f6",
+  "par": 1,
+  "engine": {
+   "engineVersion": "stockfish.js-19.0.1-lite-single",
+   "netFile": "nn-61e7af4bb97d.nnue",
+   "nodes": 1000000,
+   "hashMb": 16,
+   "threads": 1
+  }
+ },
+ {
+  "id": "00LPw",
+  "tier": "easy",
+  "rating": 1148,
+  "startFen": "1rb4r/pp1nb1pp/5nk1/3Np3/2q1P3/2N2Q2/PPP2PPP/R1B1K2R b KQ - 4 12",
+  "setupMove": "f6d5",
+  "par": 1,
+  "engine": {
+   "engineVersion": "stockfish.js-19.0.1-lite-single",
+   "netFile": "nn-61e7af4bb97d.nnue",
+   "nodes": 1000000,
+   "hashMb": 16,
+   "threads": 1
+  }
+ },
+ {
+  "id": "00LWX",
+  "tier": "easy",
+  "rating": 821,
+  "startFen": "2r4k/5p2/4pNp1/6Pp/q6P/7r/2PQ4/1RKN4 w - - 2 37",
+  "setupMove": "d2b4",
+  "par": 1,
+  "engine": {
+   "engineVersion": "stockfish.js-19.0.1-lite-single",
+   "netFile": "nn-61e7af4bb97d.nnue",
+   "nodes": 1000000,
+   "hashMb": 16,
+   "threads": 1
+  }
+ },
+ {
+  "id": "00MYL",
+  "tier": "easy",
+  "rating": 1121,
+  "startFen": "1R6/3k1Q2/p2b1p2/2r1p3/3n4/P6P/5PP1/4qBK1 b - - 1 40",
+  "setupMove": "d7c6",
+  "par": 1,
+  "engine": {
+   "engineVersion": "stockfish.js-19.0.1-lite-single",
+   "netFile": "nn-61e7af4bb97d.nnue",
+   "nodes": 1000000,
+   "hashMb": 16,
+   "threads": 1
+  }
+ },
+ {
+  "id": "00Mbv",
+  "tier": "easy",
+  "rating": 1558,
+  "startFen": "2k2b1r/pp3ppp/1n6/BN2p1P1/2Q1Nn1P/8/PP3P2/2KR4 b - - 0 24",
+  "setupMove": "b6c4",
+  "par": 1,
+  "engine": {
+   "engineVersion": "stockfish.js-19.0.1-lite-single",
+   "netFile": "nn-61e7af4bb97d.nnue",
+   "nodes": 1000000,
+   "hashMb": 16,
+   "threads": 1
+  }
+ },
+ {
+  "id": "00NiV",
+  "tier": "easy",
+  "rating": 695,
+  "startFen": "rn2qrk1/ppp2N1p/3pPpB1/3n4/6b1/8/P1QN1PPP/R4RK1 b - - 0 18",
   "setupMove": "h7g6",
-  "par": 2,
+  "par": 1,
   "engine": {
    "engineVersion": "stockfish.js-19.0.1-lite-single",
    "netFile": "nn-61e7af4bb97d.nnue",
@@ -1440,12 +495,12 @@
   }
  },
  {
-  "id": "01wS5",
+  "id": "00O9q",
   "tier": "easy",
-  "rating": 908,
-  "startFen": "b5rk/6p1/qNpQR2p/5p2/3P4/5P2/1P4PP/6K1 b - - 1 32",
-  "setupMove": "a6b6",
-  "par": 2,
+  "rating": 1264,
+  "startFen": "5r2/5p1k/4nP2/4N1p1/8/6P1/6K1/R7 b - - 1 78",
+  "setupMove": "h7h6",
+  "par": 1,
   "engine": {
    "engineVersion": "stockfish.js-19.0.1-lite-single",
    "netFile": "nn-61e7af4bb97d.nnue",
@@ -1455,12 +510,747 @@
   }
  },
  {
-  "id": "01wdX",
+  "id": "00Pw1",
   "tier": "easy",
-  "rating": 859,
-  "startFen": "5qk1/p2nN1pp/5r2/1p1p2N1/2pP4/2P5/PPQ3PP/5RK1 b - - 0 24",
+  "rating": 1064,
+  "startFen": "5r1k/2p3Rp/3p4/p2Pn3/1p2B3/1P6/PKP2r1P/6R1 b - - 1 28",
+  "setupMove": "f2e2",
+  "par": 1,
+  "engine": {
+   "engineVersion": "stockfish.js-19.0.1-lite-single",
+   "netFile": "nn-61e7af4bb97d.nnue",
+   "nodes": 1000000,
+   "hashMb": 16,
+   "threads": 1
+  }
+ },
+ {
+  "id": "00QkV",
+  "tier": "easy",
+  "rating": 1132,
+  "startFen": "5k1r/p3Rpbp/3N2p1/4nbB1/2P5/3rP3/q4PPP/3Q1RK1 b - - 2 16",
+  "setupMove": "f7f6",
+  "par": 1,
+  "engine": {
+   "engineVersion": "stockfish.js-19.0.1-lite-single",
+   "netFile": "nn-61e7af4bb97d.nnue",
+   "nodes": 1000000,
+   "hashMb": 16,
+   "threads": 1
+  }
+ },
+ {
+  "id": "00Qpu",
+  "tier": "easy",
+  "rating": 1289,
+  "startFen": "3r1b1r/2pn4/1p1p3p/2kP2qn/Q3Pp2/4Bp2/1P4PP/4R1K1 b - - 3 26",
+  "setupMove": "f4e3",
+  "par": 1,
+  "engine": {
+   "engineVersion": "stockfish.js-19.0.1-lite-single",
+   "netFile": "nn-61e7af4bb97d.nnue",
+   "nodes": 1000000,
+   "hashMb": 16,
+   "threads": 1
+  }
+ },
+ {
+  "id": "00Qqp",
+  "tier": "easy",
+  "rating": 1684,
+  "startFen": "6k1/8/p3P1p1/8/8/2P3PP/1r5r/R3RK2 w - - 0 46",
+  "setupMove": "e6e7",
+  "par": 1,
+  "engine": {
+   "engineVersion": "stockfish.js-19.0.1-lite-single",
+   "netFile": "nn-61e7af4bb97d.nnue",
+   "nodes": 1000000,
+   "hashMb": 16,
+   "threads": 1
+  }
+ },
+ {
+  "id": "00RoG",
+  "tier": "easy",
+  "rating": 1001,
+  "startFen": "2kr2nr/pp2nppp/2pp4/2b2PP1/4NPq1/3B1R2/PPP4P/R2QB2K w - - 5 18",
+  "setupMove": "h2h3",
+  "par": 1,
+  "engine": {
+   "engineVersion": "stockfish.js-19.0.1-lite-single",
+   "netFile": "nn-61e7af4bb97d.nnue",
+   "nodes": 1000000,
+   "hashMb": 16,
+   "threads": 1
+  }
+ },
+ {
+  "id": "00SMl",
+  "tier": "easy",
+  "rating": 880,
+  "startFen": "r4rk1/ppp2pn1/2np4/q2N4/3PP3/5P2/PPP5/1K1R1B1R b - - 2 18",
+  "setupMove": "c6b4",
+  "par": 1,
+  "engine": {
+   "engineVersion": "stockfish.js-19.0.1-lite-single",
+   "netFile": "nn-61e7af4bb97d.nnue",
+   "nodes": 1000000,
+   "hashMb": 16,
+   "threads": 1
+  }
+ },
+ {
+  "id": "00STy",
+  "tier": "easy",
+  "rating": 1525,
+  "startFen": "8/1R5R/4kpp1/4p3/4P2K/5P1P/r7/6r1 b - - 10 40",
+  "setupMove": "a2h2",
+  "par": 1,
+  "engine": {
+   "engineVersion": "stockfish.js-19.0.1-lite-single",
+   "netFile": "nn-61e7af4bb97d.nnue",
+   "nodes": 1000000,
+   "hashMb": 16,
+   "threads": 1
+  }
+ },
+ {
+  "id": "00SfT",
+  "tier": "easy",
+  "rating": 1119,
+  "startFen": "r4rk1/pb2ppb1/1q6/6PQ/8/2NP1N2/PPnK1PP1/R6R b - - 1 16",
+  "setupMove": "c2a1",
+  "par": 1,
+  "engine": {
+   "engineVersion": "stockfish.js-19.0.1-lite-single",
+   "netFile": "nn-61e7af4bb97d.nnue",
+   "nodes": 1000000,
+   "hashMb": 16,
+   "threads": 1
+  }
+ },
+ {
+  "id": "00T85",
+  "tier": "easy",
+  "rating": 1038,
+  "startFen": "8/8/8/8/8/4K3/1k3Q2/1q6 b - - 5 53",
+  "setupMove": "b2c1",
+  "par": 1,
+  "engine": {
+   "engineVersion": "stockfish.js-19.0.1-lite-single",
+   "netFile": "nn-61e7af4bb97d.nnue",
+   "nodes": 1000000,
+   "hashMb": 16,
+   "threads": 1
+  }
+ },
+ {
+  "id": "00VIe",
+  "tier": "easy",
+  "rating": 1658,
+  "startFen": "8/8/8/P6p/8/2RnkN2/r7/3K4 w - - 1 60",
+  "setupMove": "f3e1",
+  "par": 1,
+  "engine": {
+   "engineVersion": "stockfish.js-19.0.1-lite-single",
+   "netFile": "nn-61e7af4bb97d.nnue",
+   "nodes": 1000000,
+   "hashMb": 16,
+   "threads": 1
+  }
+ },
+ {
+  "id": "00WAp",
+  "tier": "easy",
+  "rating": 994,
+  "startFen": "r5k1/4p2p/p5p1/1p1b2Q1/2p5/P4qN1/1P3P2/R2R2Kr w - - 2 28",
+  "setupMove": "g3h1",
+  "par": 1,
+  "engine": {
+   "engineVersion": "stockfish.js-19.0.1-lite-single",
+   "netFile": "nn-61e7af4bb97d.nnue",
+   "nodes": 1000000,
+   "hashMb": 16,
+   "threads": 1
+  }
+ },
+ {
+  "id": "00X5a",
+  "tier": "easy",
+  "rating": 1347,
+  "startFen": "3N3k/pQ5p/4p1p1/3q4/8/2b1P1P1/P3RPKP/4n3 w - - 1 28",
+  "setupMove": "g2h3",
+  "par": 1,
+  "engine": {
+   "engineVersion": "stockfish.js-19.0.1-lite-single",
+   "netFile": "nn-61e7af4bb97d.nnue",
+   "nodes": 1000000,
+   "hashMb": 16,
+   "threads": 1
+  }
+ },
+ {
+  "id": "00YqR",
+  "tier": "easy",
+  "rating": 902,
+  "startFen": "5k2/p1p4p/1pPpBp2/2qP3b/8/2PQ4/P6P/7K w - - 0 33",
+  "setupMove": "d3h7",
+  "par": 1,
+  "engine": {
+   "engineVersion": "stockfish.js-19.0.1-lite-single",
+   "netFile": "nn-61e7af4bb97d.nnue",
+   "nodes": 1000000,
+   "hashMb": 16,
+   "threads": 1
+  }
+ },
+ {
+  "id": "00Zwc",
+  "tier": "easy",
+  "rating": 1302,
+  "startFen": "r2k1r2/pp1nRR2/2pP1N1p/8/3P3p/8/PPP3P1/6K1 b - - 0 24",
+  "setupMove": "f8f7",
+  "par": 1,
+  "engine": {
+   "engineVersion": "stockfish.js-19.0.1-lite-single",
+   "netFile": "nn-61e7af4bb97d.nnue",
+   "nodes": 1000000,
+   "hashMb": 16,
+   "threads": 1
+  }
+ },
+ {
+  "id": "00Zx9",
+  "tier": "easy",
+  "rating": 891,
+  "startFen": "r1b1k1nr/ppp2ppp/3p2q1/4R1B1/2B2P2/7P/P5P1/1N1Q2K1 b kq - 0 14",
+  "setupMove": "d6e5",
+  "par": 1,
+  "engine": {
+   "engineVersion": "stockfish.js-19.0.1-lite-single",
+   "netFile": "nn-61e7af4bb97d.nnue",
+   "nodes": 1000000,
+   "hashMb": 16,
+   "threads": 1
+  }
+ },
+ {
+  "id": "00aZP",
+  "tier": "easy",
+  "rating": 782,
+  "startFen": "r1b1k2r/p1p2ppp/1pN2n2/2n1b3/2B1P3/P1N5/1PP2PPP/R1BR2K1 b kq - 0 13",
+  "setupMove": "e5c3",
+  "par": 1,
+  "engine": {
+   "engineVersion": "stockfish.js-19.0.1-lite-single",
+   "netFile": "nn-61e7af4bb97d.nnue",
+   "nodes": 1000000,
+   "hashMb": 16,
+   "threads": 1
+  }
+ },
+ {
+  "id": "00bJi",
+  "tier": "easy",
+  "rating": 1429,
+  "startFen": "7k/1p2R3/p3N3/3p4/2n5/2P5/PPK4r/8 w - - 3 36",
+  "setupMove": "c2d3",
+  "par": 1,
+  "engine": {
+   "engineVersion": "stockfish.js-19.0.1-lite-single",
+   "netFile": "nn-61e7af4bb97d.nnue",
+   "nodes": 1000000,
+   "hashMb": 16,
+   "threads": 1
+  }
+ },
+ {
+  "id": "00cl7",
+  "tier": "easy",
+  "rating": 946,
+  "startFen": "r5k1/ppp1p1b1/4N1Q1/3pq1Bp/7P/8/PPPN1rP1/2KR4 w - - 1 17",
+  "setupMove": "d2f3",
+  "par": 1,
+  "engine": {
+   "engineVersion": "stockfish.js-19.0.1-lite-single",
+   "netFile": "nn-61e7af4bb97d.nnue",
+   "nodes": 1000000,
+   "hashMb": 16,
+   "threads": 1
+  }
+ },
+ {
+  "id": "00eNa",
+  "tier": "easy",
+  "rating": 1080,
+  "startFen": "rnb1k2r/p1p2ppp/1p3n2/2b1N1B1/3qP3/3P4/PPP3PP/RN1QKB1R w KQkq - 1 8",
+  "setupMove": "e5f3",
+  "par": 1,
+  "engine": {
+   "engineVersion": "stockfish.js-19.0.1-lite-single",
+   "netFile": "nn-61e7af4bb97d.nnue",
+   "nodes": 1000000,
+   "hashMb": 16,
+   "threads": 1
+  }
+ },
+ {
+  "id": "00ems",
+  "tier": "easy",
+  "rating": 953,
+  "startFen": "2r1r1k1/1bpn1ppp/p4n2/1p6/1P4q1/P3PN2/1BB1QPPP/3R1RK1 w - - 6 18",
+  "setupMove": "f3d4",
+  "par": 1,
+  "engine": {
+   "engineVersion": "stockfish.js-19.0.1-lite-single",
+   "netFile": "nn-61e7af4bb97d.nnue",
+   "nodes": 1000000,
+   "hashMb": 16,
+   "threads": 1
+  }
+ },
+ {
+  "id": "00fDM",
+  "tier": "easy",
+  "rating": 945,
+  "startFen": "3rrbk1/2p3R1/1p2q2Q/3p4/1P6/2B4P/6P1/3R2K1 b - - 0 33",
+  "setupMove": "f8g7",
+  "par": 1,
+  "engine": {
+   "engineVersion": "stockfish.js-19.0.1-lite-single",
+   "netFile": "nn-61e7af4bb97d.nnue",
+   "nodes": 1000000,
+   "hashMb": 16,
+   "threads": 1
+  }
+ },
+ {
+  "id": "00fXd",
+  "tier": "easy",
+  "rating": 1364,
+  "startFen": "8/Q5b1/p2kp3/1p2qpN1/1P6/P7/4nPP1/5K2 b - - 5 46",
+  "setupMove": "d6d5",
+  "par": 1,
+  "engine": {
+   "engineVersion": "stockfish.js-19.0.1-lite-single",
+   "netFile": "nn-61e7af4bb97d.nnue",
+   "nodes": 1000000,
+   "hashMb": 16,
+   "threads": 1
+  }
+ },
+ {
+  "id": "00fZM",
+  "tier": "easy",
+  "rating": 994,
+  "startFen": "5rk1/1q3r1p/3p2RQ/3p4/3B4/2P2P2/P5PP/6K1 b - - 0 30",
+  "setupMove": "h7g6",
+  "par": 1,
+  "engine": {
+   "engineVersion": "stockfish.js-19.0.1-lite-single",
+   "netFile": "nn-61e7af4bb97d.nnue",
+   "nodes": 1000000,
+   "hashMb": 16,
+   "threads": 1
+  }
+ },
+ {
+  "id": "00j1r",
+  "tier": "easy",
+  "rating": 1643,
+  "startFen": "8/2rkb3/1p6/6P1/5q2/3R4/Q1P1K3/8 b - - 4 37",
+  "setupMove": "d7c6",
+  "par": 1,
+  "engine": {
+   "engineVersion": "stockfish.js-19.0.1-lite-single",
+   "netFile": "nn-61e7af4bb97d.nnue",
+   "nodes": 1000000,
+   "hashMb": 16,
+   "threads": 1
+  }
+ },
+ {
+  "id": "00jPw",
+  "tier": "easy",
+  "rating": 1158,
+  "startFen": "r3r1k1/ppp2p2/1b5Q/3PP2n/2B3bq/2N5/PP4PP/R4R1K w - - 1 18",
+  "setupMove": "f1f7",
+  "par": 1,
+  "engine": {
+   "engineVersion": "stockfish.js-19.0.1-lite-single",
+   "netFile": "nn-61e7af4bb97d.nnue",
+   "nodes": 1000000,
+   "hashMb": 16,
+   "threads": 1
+  }
+ },
+ {
+  "id": "00lio",
+  "tier": "easy",
+  "rating": 1047,
+  "startFen": "r3k3/1p4R1/3pQ3/pP2p3/4q3/4Pr2/8/7K b - - 4 38",
+  "setupMove": "e8f8",
+  "par": 1,
+  "engine": {
+   "engineVersion": "stockfish.js-19.0.1-lite-single",
+   "netFile": "nn-61e7af4bb97d.nnue",
+   "nodes": 1000000,
+   "hashMb": 16,
+   "threads": 1
+  }
+ },
+ {
+  "id": "00pDE",
+  "tier": "easy",
+  "rating": 983,
+  "startFen": "r3k2r/pp3p2/1qN1p2p/3p4/P7/8/1PP2bPP/R2QKB1R w KQkq - 0 17",
+  "setupMove": "e1d2",
+  "par": 1,
+  "engine": {
+   "engineVersion": "stockfish.js-19.0.1-lite-single",
+   "netFile": "nn-61e7af4bb97d.nnue",
+   "nodes": 1000000,
+   "hashMb": 16,
+   "threads": 1
+  }
+ },
+ {
+  "id": "00pHb",
+  "tier": "easy",
+  "rating": 858,
+  "startFen": "r5rk/4qp1p/p4N1Q/1p2p3/3pP3/1P1P3P/1PP3P1/5RK1 b - - 2 23",
+  "setupMove": "g8g6",
+  "par": 1,
+  "engine": {
+   "engineVersion": "stockfish.js-19.0.1-lite-single",
+   "netFile": "nn-61e7af4bb97d.nnue",
+   "nodes": 1000000,
+   "hashMb": 16,
+   "threads": 1
+  }
+ },
+ {
+  "id": "00pmn",
+  "tier": "easy",
+  "rating": 894,
+  "startFen": "8/P6p/6p1/1k6/3pq3/1PP5/6PP/3Q2K1 w - - 0 35",
+  "setupMove": "d1d4",
+  "par": 1,
+  "engine": {
+   "engineVersion": "stockfish.js-19.0.1-lite-single",
+   "netFile": "nn-61e7af4bb97d.nnue",
+   "nodes": 1000000,
+   "hashMb": 16,
+   "threads": 1
+  }
+ },
+ {
+  "id": "00qoE",
+  "tier": "easy",
+  "rating": 1274,
+  "startFen": "1n1q2rk/p3b1p1/1pr1p1RB/2p1P3/4N3/2PP1N1P/P3B2K/6R1 b - - 0 28",
+  "setupMove": "g7h6",
+  "par": 1,
+  "engine": {
+   "engineVersion": "stockfish.js-19.0.1-lite-single",
+   "netFile": "nn-61e7af4bb97d.nnue",
+   "nodes": 1000000,
+   "hashMb": 16,
+   "threads": 1
+  }
+ },
+ {
+  "id": "00rIF",
+  "tier": "easy",
+  "rating": 665,
+  "startFen": "1r6/p7/1p3k1K/P2p2pR/2p5/2P3P1/2P3P1/1R6 w - - 3 36",
+  "setupMove": "h5g5",
+  "par": 1,
+  "engine": {
+   "engineVersion": "stockfish.js-19.0.1-lite-single",
+   "netFile": "nn-61e7af4bb97d.nnue",
+   "nodes": 1000000,
+   "hashMb": 16,
+   "threads": 1
+  }
+ },
+ {
+  "id": "00rTX",
+  "tier": "easy",
+  "rating": 910,
+  "startFen": "3r2k1/pp3ppp/4p3/2N5/7q/1Q3P2/PP1r2PP/3RR2K w - - 3 24",
+  "setupMove": "d1d2",
+  "par": 1,
+  "engine": {
+   "engineVersion": "stockfish.js-19.0.1-lite-single",
+   "netFile": "nn-61e7af4bb97d.nnue",
+   "nodes": 1000000,
+   "hashMb": 16,
+   "threads": 1
+  }
+ },
+ {
+  "id": "00sMF",
+  "tier": "easy",
+  "rating": 849,
+  "startFen": "r1bqr1k1/p4pPp/2p1p3/2bpn2Q/8/2NB4/PPP3PP/R1B2R1K b - - 2 15",
+  "setupMove": "e5d3",
+  "par": 1,
+  "engine": {
+   "engineVersion": "stockfish.js-19.0.1-lite-single",
+   "netFile": "nn-61e7af4bb97d.nnue",
+   "nodes": 1000000,
+   "hashMb": 16,
+   "threads": 1
+  }
+ },
+ {
+  "id": "00swU",
+  "tier": "easy",
+  "rating": 1142,
+  "startFen": "3rkb1r/pppqp1pp/2n5/1Q3p2/4N3/1P2P3/PBP2PPP/R3KB1R w KQk - 0 12",
+  "setupMove": "e4c5",
+  "par": 1,
+  "engine": {
+   "engineVersion": "stockfish.js-19.0.1-lite-single",
+   "netFile": "nn-61e7af4bb97d.nnue",
+   "nodes": 1000000,
+   "hashMb": 16,
+   "threads": 1
+  }
+ },
+ {
+  "id": "00u3h",
+  "tier": "easy",
+  "rating": 1245,
+  "startFen": "8/2p2rkp/1p4p1/p2PQ3/2P3P1/1P1q1B1P/P1n3K1/8 b - - 7 41",
+  "setupMove": "g7h6",
+  "par": 1,
+  "engine": {
+   "engineVersion": "stockfish.js-19.0.1-lite-single",
+   "netFile": "nn-61e7af4bb97d.nnue",
+   "nodes": 1000000,
+   "hashMb": 16,
+   "threads": 1
+  }
+ },
+ {
+  "id": "00uJL",
+  "tier": "easy",
+  "rating": 1501,
+  "startFen": "7Q/5p2/6p1/R3pk1p/P2q3K/7P/5PP1/7r w - - 2 41",
+  "setupMove": "g2g4",
+  "par": 1,
+  "engine": {
+   "engineVersion": "stockfish.js-19.0.1-lite-single",
+   "netFile": "nn-61e7af4bb97d.nnue",
+   "nodes": 1000000,
+   "hashMb": 16,
+   "threads": 1
+  }
+ },
+ {
+  "id": "00xDa",
+  "tier": "easy",
+  "rating": 1275,
+  "startFen": "q7/3kbpp1/4p3/1p1pP3/2pPb1P1/1PP1B3/1Q3P1r/R5K1 w - - 0 28",
+  "setupMove": "a1a8",
+  "par": 1,
+  "engine": {
+   "engineVersion": "stockfish.js-19.0.1-lite-single",
+   "netFile": "nn-61e7af4bb97d.nnue",
+   "nodes": 1000000,
+   "hashMb": 16,
+   "threads": 1
+  }
+ },
+ {
+  "id": "00y2j",
+  "tier": "easy",
+  "rating": 1565,
+  "startFen": "3r4/1pB3kp/2b1Pp2/1pN2RpK/1P6/7P/6r1/8 w - - 0 34",
+  "setupMove": "c7d8",
+  "par": 1,
+  "engine": {
+   "engineVersion": "stockfish.js-19.0.1-lite-single",
+   "netFile": "nn-61e7af4bb97d.nnue",
+   "nodes": 1000000,
+   "hashMb": 16,
+   "threads": 1
+  }
+ },
+ {
+  "id": "00ySR",
+  "tier": "easy",
+  "rating": 1504,
+  "startFen": "2r1rk2/pp1R3p/1b4p1/6B1/4p2P/1B6/PP3PP1/6K1 b - - 0 31",
+  "setupMove": "c8c7",
+  "par": 1,
+  "engine": {
+   "engineVersion": "stockfish.js-19.0.1-lite-single",
+   "netFile": "nn-61e7af4bb97d.nnue",
+   "nodes": 1000000,
+   "hashMb": 16,
+   "threads": 1
+  }
+ },
+ {
+  "id": "00zqB",
+  "tier": "easy",
+  "rating": 1826,
+  "startFen": "3r1rk1/pp6/5pb1/2p2q2/8/P2P4/1PP4Q/2K3RR b - - 1 27",
+  "setupMove": "c5c4",
+  "par": 1,
+  "engine": {
+   "engineVersion": "stockfish.js-19.0.1-lite-single",
+   "netFile": "nn-61e7af4bb97d.nnue",
+   "nodes": 1000000,
+   "hashMb": 16,
+   "threads": 1
+  }
+ },
+ {
+  "id": "0104L",
+  "tier": "easy",
+  "rating": 1010,
+  "startFen": "6k1/pQ3pp1/7p/8/3P4/6Pb/PPr2r1P/2R3K1 w - - 0 25",
+  "setupMove": "c1c2",
+  "par": 1,
+  "engine": {
+   "engineVersion": "stockfish.js-19.0.1-lite-single",
+   "netFile": "nn-61e7af4bb97d.nnue",
+   "nodes": 1000000,
+   "hashMb": 16,
+   "threads": 1
+  }
+ },
+ {
+  "id": "0119E",
+  "tier": "easy",
+  "rating": 476,
+  "startFen": "5R1k/4q2p/3Np1bP/4P3/3P2P1/2n5/8/5QK1 b - - 6 45",
+  "setupMove": "e7f8",
+  "par": 1,
+  "engine": {
+   "engineVersion": "stockfish.js-19.0.1-lite-single",
+   "netFile": "nn-61e7af4bb97d.nnue",
+   "nodes": 1000000,
+   "hashMb": 16,
+   "threads": 1
+  }
+ },
+ {
+  "id": "013fd",
+  "tier": "easy",
+  "rating": 956,
+  "startFen": "8/8/1P4p1/3B3p/R3P3/5PkP/1q4P1/R6K w - - 1 46",
+  "setupMove": "b6b7",
+  "par": 1,
+  "engine": {
+   "engineVersion": "stockfish.js-19.0.1-lite-single",
+   "netFile": "nn-61e7af4bb97d.nnue",
+   "nodes": 1000000,
+   "hashMb": 16,
+   "threads": 1
+  }
+ },
+ {
+  "id": "01485",
+  "tier": "easy",
+  "rating": 1102,
+  "startFen": "r2qr3/p2n1kp1/b1pb1n1p/8/1p1P1N2/1Q3N1P/PP3PP1/R1B1R1K1 b - - 1 16",
+  "setupMove": "f7f8",
+  "par": 1,
+  "engine": {
+   "engineVersion": "stockfish.js-19.0.1-lite-single",
+   "netFile": "nn-61e7af4bb97d.nnue",
+   "nodes": 1000000,
+   "hashMb": 16,
+   "threads": 1
+  }
+ },
+ {
+  "id": "014gw",
+  "tier": "easy",
+  "rating": 1075,
+  "startFen": "r2qkb1r/1p2pppp/p2p1n2/2p1N2b/P1B1P3/3P3P/1PPN1PP1/R1BQ1RK1 b kq - 0 9",
+  "setupMove": "h5d1",
+  "par": 1,
+  "engine": {
+   "engineVersion": "stockfish.js-19.0.1-lite-single",
+   "netFile": "nn-61e7af4bb97d.nnue",
+   "nodes": 1000000,
+   "hashMb": 16,
+   "threads": 1
+  }
+ },
+ {
+  "id": "015mX",
+  "tier": "easy",
+  "rating": 1305,
+  "startFen": "r3k2r/1ppqb2p/p1b1N1p1/3pPR2/3P2Q1/2P5/PP4PP/RNB3K1 b kq - 0 14",
+  "setupMove": "g6f5",
+  "par": 1,
+  "engine": {
+   "engineVersion": "stockfish.js-19.0.1-lite-single",
+   "netFile": "nn-61e7af4bb97d.nnue",
+   "nodes": 1000000,
+   "hashMb": 16,
+   "threads": 1
+  }
+ },
+ {
+  "id": "016I9",
+  "tier": "easy",
+  "rating": 1151,
+  "startFen": "8/1b2R1kp/p7/3p2P1/PP1n2KP/2r5/3N4/8 b - - 5 46",
+  "setupMove": "g7g6",
+  "par": 1,
+  "engine": {
+   "engineVersion": "stockfish.js-19.0.1-lite-single",
+   "netFile": "nn-61e7af4bb97d.nnue",
+   "nodes": 1000000,
+   "hashMb": 16,
+   "threads": 1
+  }
+ },
+ {
+  "id": "016fz",
+  "tier": "easy",
+  "rating": 1712,
+  "startFen": "8/8/3R4/1P3k2/2Bb2pK/8/7r/8 w - - 1 63",
+  "setupMove": "h4g3",
+  "par": 1,
+  "engine": {
+   "engineVersion": "stockfish.js-19.0.1-lite-single",
+   "netFile": "nn-61e7af4bb97d.nnue",
+   "nodes": 1000000,
+   "hashMb": 16,
+   "threads": 1
+  }
+ },
+ {
+  "id": "0184P",
+  "tier": "easy",
+  "rating": 1155,
+  "startFen": "1r6/3R2p1/p5kp/1p2p2N/2Pn2K1/1P6/P5PP/8 b - - 2 30",
+  "setupMove": "b5c4",
+  "par": 1,
+  "engine": {
+   "engineVersion": "stockfish.js-19.0.1-lite-single",
+   "netFile": "nn-61e7af4bb97d.nnue",
+   "nodes": 1000000,
+   "hashMb": 16,
+   "threads": 1
+  }
+ },
+ {
+  "id": "019tx",
+  "tier": "easy",
+  "rating": 1162,
+  "startFen": "4Qb1r/pp2R1k1/2pq1p2/8/3p4/1BP4P/PP1B2P1/6K1 b - - 0 32",
   "setupMove": "f8e7",
-  "par": 2,
+  "par": 1,
   "engine": {
    "engineVersion": "stockfish.js-19.0.1-lite-single",
    "netFile": "nn-61e7af4bb97d.nnue",
@@ -1470,12 +1260,12 @@
   }
  },
  {
-  "id": "01xnx",
+  "id": "01BKZ",
   "tier": "easy",
-  "rating": 991,
-  "startFen": "7k/ppp3p1/1b4qp/5b2/1P3R2/PQ6/2RBrPPP/6K1 b - - 11 25",
-  "setupMove": "f5c2",
-  "par": 2,
+  "rating": 735,
+  "startFen": "2kr1bnr/ppp2ppp/8/8/8/q4N2/bPPBPPPP/2KR1B1R w - - 0 11",
+  "setupMove": "b2a3",
+  "par": 1,
   "engine": {
    "engineVersion": "stockfish.js-19.0.1-lite-single",
    "netFile": "nn-61e7af4bb97d.nnue",
@@ -1485,12 +1275,222 @@
   }
  },
  {
-  "id": "01xow",
+  "id": "01H4V",
   "tier": "easy",
-  "rating": 603,
-  "startFen": "6k1/ppq3pp/2pNQpn1/2Pp4/8/6P1/PP4PP/3rN1K1 b - - 0 24",
-  "setupMove": "g8h8",
-  "par": 2,
+  "rating": 799,
+  "startFen": "r5k1/6p1/2N3pp/3p4/P2P4/1P5n/6PP/5RqK w - - 7 34",
+  "setupMove": "f1g1",
+  "par": 1,
+  "engine": {
+   "engineVersion": "stockfish.js-19.0.1-lite-single",
+   "netFile": "nn-61e7af4bb97d.nnue",
+   "nodes": 1000000,
+   "hashMb": 16,
+   "threads": 1
+  }
+ },
+ {
+  "id": "01HI3",
+  "tier": "easy",
+  "rating": 1201,
+  "startFen": "Q3R3/1R3ppk/7p/8/2p5/2P5/1Pr4r/4K3 w - - 3 54",
+  "setupMove": "b7f7",
+  "par": 1,
+  "engine": {
+   "engineVersion": "stockfish.js-19.0.1-lite-single",
+   "netFile": "nn-61e7af4bb97d.nnue",
+   "nodes": 1000000,
+   "hashMb": 16,
+   "threads": 1
+  }
+ },
+ {
+  "id": "01HoZ",
+  "tier": "easy",
+  "rating": 1779,
+  "startFen": "r5rk/1p3p1p/1b1p1p2/pP1P3q/P1P1Pn2/3B1NK1/5P2/R2Q3R w - - 8 28",
+  "setupMove": "g3f4",
+  "par": 1,
+  "engine": {
+   "engineVersion": "stockfish.js-19.0.1-lite-single",
+   "netFile": "nn-61e7af4bb97d.nnue",
+   "nodes": 1000000,
+   "hashMb": 16,
+   "threads": 1
+  }
+ },
+ {
+  "id": "01J5O",
+  "tier": "easy",
+  "rating": 616,
+  "startFen": "r4r1k/1pp1NppR/3p4/p3n3/4P3/1PPP2P1/1P1K2P1/3R4 b - - 0 22",
+  "setupMove": "h8h7",
+  "par": 1,
+  "engine": {
+   "engineVersion": "stockfish.js-19.0.1-lite-single",
+   "netFile": "nn-61e7af4bb97d.nnue",
+   "nodes": 1000000,
+   "hashMb": 16,
+   "threads": 1
+  }
+ },
+ {
+  "id": "01L59",
+  "tier": "easy",
+  "rating": 1150,
+  "startFen": "rnb2rk1/pp1p1ppp/4p3/4P3/3b1Pnq/2N5/PPPNB1PP/R1BQ1R1K w - - 2 12",
+  "setupMove": "g2g3",
+  "par": 1,
+  "engine": {
+   "engineVersion": "stockfish.js-19.0.1-lite-single",
+   "netFile": "nn-61e7af4bb97d.nnue",
+   "nodes": 1000000,
+   "hashMb": 16,
+   "threads": 1
+  }
+ },
+ {
+  "id": "01Lyl",
+  "tier": "easy",
+  "rating": 951,
+  "startFen": "3r1rk1/pp4b1/2p2p2/5P1p/6n1/2N2B2/PPP1Q1Pq/3RR1K1 w - - 2 26",
+  "setupMove": "g1f1",
+  "par": 1,
+  "engine": {
+   "engineVersion": "stockfish.js-19.0.1-lite-single",
+   "netFile": "nn-61e7af4bb97d.nnue",
+   "nodes": 1000000,
+   "hashMb": 16,
+   "threads": 1
+  }
+ },
+ {
+  "id": "01N7F",
+  "tier": "easy",
+  "rating": 1375,
+  "startFen": "6k1/Q7/6p1/2p4p/P6P/1P3qPK/2P5/8 w - - 1 46",
+  "setupMove": "a7c5",
+  "par": 1,
+  "engine": {
+   "engineVersion": "stockfish.js-19.0.1-lite-single",
+   "netFile": "nn-61e7af4bb97d.nnue",
+   "nodes": 1000000,
+   "hashMb": 16,
+   "threads": 1
+  }
+ },
+ {
+  "id": "01Ptp",
+  "tier": "easy",
+  "rating": 1424,
+  "startFen": "r1b3k1/1pq3b1/p2N2Q1/2PB4/1P1p4/3Pp3/P4rpP/R5KR b - - 1 30",
+  "setupMove": "g8f8",
+  "par": 1,
+  "engine": {
+   "engineVersion": "stockfish.js-19.0.1-lite-single",
+   "netFile": "nn-61e7af4bb97d.nnue",
+   "nodes": 1000000,
+   "hashMb": 16,
+   "threads": 1
+  }
+ },
+ {
+  "id": "01QId",
+  "tier": "easy",
+  "rating": 1071,
+  "startFen": "8/Q4pk1/1Pq3p1/8/4RKP1/4RP1P/P7/6r1 w - - 9 43",
+  "setupMove": "a7c7",
+  "par": 1,
+  "engine": {
+   "engineVersion": "stockfish.js-19.0.1-lite-single",
+   "netFile": "nn-61e7af4bb97d.nnue",
+   "nodes": 1000000,
+   "hashMb": 16,
+   "threads": 1
+  }
+ },
+ {
+  "id": "01QLj",
+  "tier": "easy",
+  "rating": 831,
+  "startFen": "5rk1/p4ppp/7q/4p3/1PP2b2/P4Q2/3r2PP/2B1RR1K w - - 3 23",
+  "setupMove": "c1d2",
+  "par": 1,
+  "engine": {
+   "engineVersion": "stockfish.js-19.0.1-lite-single",
+   "netFile": "nn-61e7af4bb97d.nnue",
+   "nodes": 1000000,
+   "hashMb": 16,
+   "threads": 1
+  }
+ },
+ {
+  "id": "01Qv4",
+  "tier": "easy",
+  "rating": 1122,
+  "startFen": "r4bnr/ppq1kQp1/2p1Pn1p/3p4/3P3P/8/PPP5/RNB1K1NR b KQ - 4 14",
+  "setupMove": "e7d6",
+  "par": 1,
+  "engine": {
+   "engineVersion": "stockfish.js-19.0.1-lite-single",
+   "netFile": "nn-61e7af4bb97d.nnue",
+   "nodes": 1000000,
+   "hashMb": 16,
+   "threads": 1
+  }
+ },
+ {
+  "id": "01V7x",
+  "tier": "easy",
+  "rating": 1365,
+  "startFen": "4kr2/1R6/p1pKP3/P1r2P2/8/8/8/8 b - - 1 49",
+  "setupMove": "c5f5",
+  "par": 1,
+  "engine": {
+   "engineVersion": "stockfish.js-19.0.1-lite-single",
+   "netFile": "nn-61e7af4bb97d.nnue",
+   "nodes": 1000000,
+   "hashMb": 16,
+   "threads": 1
+  }
+ },
+ {
+  "id": "01Vky",
+  "tier": "easy",
+  "rating": 1258,
+  "startFen": "1r2k1nr/3b1ppp/3Qp3/8/8/B3P1P1/5P1P/1q3RK1 b k - 0 24",
+  "setupMove": "b1b6",
+  "par": 1,
+  "engine": {
+   "engineVersion": "stockfish.js-19.0.1-lite-single",
+   "netFile": "nn-61e7af4bb97d.nnue",
+   "nodes": 1000000,
+   "hashMb": 16,
+   "threads": 1
+  }
+ },
+ {
+  "id": "01Xg6",
+  "tier": "easy",
+  "rating": 1168,
+  "startFen": "B2Qnk1r/p1p2pp1/6q1/2b5/5B2/2P2Np1/PP2P2P/R4R1K w - - 0 19",
+  "setupMove": "b2b4",
+  "par": 1,
+  "engine": {
+   "engineVersion": "stockfish.js-19.0.1-lite-single",
+   "netFile": "nn-61e7af4bb97d.nnue",
+   "nodes": 1000000,
+   "hashMb": 16,
+   "threads": 1
+  }
+ },
+ {
+  "id": "01YDB",
+  "tier": "easy",
+  "rating": 601,
+  "startFen": "8/6p1/4k1N1/5R1P/4n1PK/8/5P2/r7 w - - 11 60",
+  "setupMove": "f2f3",
+  "par": 1,
   "engine": {
    "engineVersion": "stockfish.js-19.0.1-lite-single",
    "netFile": "nn-61e7af4bb97d.nnue",
