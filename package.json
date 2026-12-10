@@ -16,6 +16,7 @@
     "verify-proof": "tsx scripts/verify-proof.ts"
   },
   "dependencies": {
+    "@supabase/supabase-js": "^2.120.0",
     "chess.js": "^1.4.0",
     "react": "^19.3.1",
     "react-chessboard": "^5.12.1",

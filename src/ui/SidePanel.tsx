@@ -3,6 +3,7 @@ import { canProveMateInOne, commitSolution, isNotImplemented, proveMateInOne, ve
 import type { ActiveAttemptState, AttemptState, FailReason } from "../game/attempt";
 import { canonicalSolution } from "../game/canonical";
 import { moveCap, TIERS, type Puzzle, type Tier } from "../game/types";
+import { SubmitToLeaderboard, type LeaderboardSubmitProps } from "./SubmitToLeaderboard";
 
 const TIER_LABEL: Record<Tier, string> = { easy: "Easy", medium: "Medium", hard: "Hard" };
 
@@ -26,6 +27,8 @@ interface SidePanelProps {
   engineError: string | null;
   onRetry: () => void;
   onNext: () => void;
+  /** Null when Supabase is not configured: no leaderboard submit button. */
+  leaderboard?: LeaderboardSubmitProps | null;
 }
 
 export function SidePanel(props: SidePanelProps) {
@@ -62,7 +65,7 @@ export function SidePanel(props: SidePanelProps) {
       )}
 
       {active?.phase === "Ended" && (
-        <Outcome key={`outcome:${props.attemptKey}`} state={active} playerId={props.playerId} />
+        <Outcome key={`outcome:${props.attemptKey}`} state={active} playerId={props.playerId} leaderboard={props.leaderboard ?? null} />
       )}
 
       <div className="actions">
@@ -177,7 +180,15 @@ type Submission =
   | { kind: "committed"; commitment: string }
   | { kind: "error"; message: string };
 
-function Outcome({ state, playerId }: { state: Extract<ActiveAttemptState, { phase: "Ended" }>; playerId: string }) {
+function Outcome({
+  state,
+  playerId,
+  leaderboard,
+}: {
+  state: Extract<ActiveAttemptState, { phase: "Ended" }>;
+  playerId: string;
+  leaderboard: LeaderboardSubmitProps | null;
+}) {
   const [submission, setSubmission] = useState<Submission>({ kind: "idle" });
   const [copied, setCopied] = useState(false);
   const { puzzle } = state;
@@ -216,6 +227,8 @@ function Outcome({ state, playerId }: { state: Extract<ActiveAttemptState, { pha
   }
 
   const diff = used - puzzle.par;
+  // When the ZK proof panel is shown, it replaces the commitment flow below.
+  const showCommit = !proofAvailable(state);
   return (
     <div className="outcome outcome-win">
       <p className="outcome-score" data-testid="score">
@@ -225,14 +238,14 @@ function Outcome({ state, playerId }: { state: Extract<ActiveAttemptState, { pha
         </span>
       </p>
 
-      {(submission.kind === "idle" || submission.kind === "pending" || submission.kind === "error") && (
+      {showCommit && (submission.kind === "idle" || submission.kind === "pending" || submission.kind === "error") && (
         <button type="button" className="btn btn-primary btn-wide" onClick={submit} disabled={submission.kind === "pending"}>
           {submission.kind === "pending" ? "Submitting…" : "Submit solution"}
         </button>
       )}
-      {submission.kind === "error" && <p className="outcome-error">Submit failed: {submission.message}</p>}
+      {showCommit && submission.kind === "error" && <p className="outcome-error">Submit failed: {submission.message}</p>}
 
-      {submission.kind === "stub" && (
+      {showCommit && submission.kind === "stub" && (
         <div className="canonical">
           <p className="outcome-sub">
             Commitments are not implemented yet. This is the canonical solution string that will be committed:
@@ -244,7 +257,7 @@ function Outcome({ state, playerId }: { state: Extract<ActiveAttemptState, { pha
         </div>
       )}
 
-      {submission.kind === "committed" && (
+      {showCommit && submission.kind === "committed" && (
         <div className="canonical">
           <p className="outcome-sub">Solution committed. Commitment:</p>
           <textarea readOnly rows={3} value={submission.commitment} onFocus={(e) => e.currentTarget.select()} aria-label="Commitment" />
@@ -254,7 +267,7 @@ function Outcome({ state, playerId }: { state: Extract<ActiveAttemptState, { pha
         </div>
       )}
 
-      <ProofPanel state={state} />
+      <ProofPanel state={state} leaderboard={leaderboard} />
     </div>
   );
 }
@@ -266,15 +279,25 @@ type ProofState =
   | { kind: "done"; proof: string; ms: number; ok: boolean }
   | { kind: "error"; message: string };
 
+/** Whether ProofPanel renders: a one-move mate on a puzzle the mate-in-1 circuit supports. */
+function proofAvailable(state: Extract<ActiveAttemptState, { phase: "Ended" }>): boolean {
+  return state.result === "mate" && state.playerMovesUci.length === 1 && canProveMateInOne(state.puzzle);
+}
+
 /** Zero-knowledge proof of a mate-in-1 solution. Rendered only for supported one-move mates. */
-function ProofPanel({ state }: { state: Extract<ActiveAttemptState, { phase: "Ended" }> }) {
+function ProofPanel({
+  state,
+  leaderboard,
+}: {
+  state: Extract<ActiveAttemptState, { phase: "Ended" }>;
+  leaderboard: LeaderboardSubmitProps | null;
+}) {
   const [proofState, setProofState] = useState<ProofState>({ kind: "idle" });
   const [copied, setCopied] = useState(false);
   const { puzzle } = state;
   const move = state.playerMovesUci[0];
 
-  if (state.result !== "mate" || state.playerMovesUci.length !== 1 || move === undefined) return null;
-  if (!canProveMateInOne(puzzle)) return null;
+  if (!proofAvailable(state) || move === undefined) return null;
   const mateMove = move;
 
   async function generate() {
@@ -330,6 +353,9 @@ function ProofPanel({ state }: { state: Extract<ActiveAttemptState, { phase: "En
           <button type="button" className="btn btn-wide" onClick={() => copy(proofState.proof)}>
             {copied ? "Copied" : "Copy"}
           </button>
+          {proofState.kind === "done" && proofState.ok && leaderboard && (
+            <SubmitToLeaderboard puzzleId={puzzle.id} proofJson={proofState.proof} {...leaderboard} />
+          )}
         </>
       )}
     </div>
