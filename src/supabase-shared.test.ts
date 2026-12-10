@@ -15,6 +15,8 @@ import { createRequire } from "node:module";
 import { resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 import { beforeAll, describe, expect, it } from "vitest";
+import { publicSignals, puzzlePublicInputs } from "./crypto/mate-in-one";
+import { publicMateInputs } from "./crypto/mate-inputs";
 import type { Puzzle } from "./game/types";
 
 const ROOT = resolve(import.meta.dirname, "..");
@@ -30,6 +32,7 @@ const COPIED_SOURCES: Array<[source: string, copy: string]> = [
 
 const COPIED_JSON: Array<[source: string, copy: string]> = [
   ["public/puzzles/easy.json", "puzzles/easy.json"],
+  ["src/game/multi-proof-positions.json", "puzzles/multi-proof-positions.json"],
   ["public/circuits/mate1-w-v1/verification_key.json", "circuits/mate1-w-v1/verification_key.json"],
 ];
 
@@ -58,6 +61,28 @@ describe("supabase/functions/_shared copies", () => {
   }
 });
 
+it("binds the proof-supported puzzle IDs to distinct public inputs", () => {
+  const easy = JSON.parse(readFileSync(resolve(ROOT, "public/puzzles/easy.json"), "utf8")) as Puzzle[];
+  const multi = JSON.parse(readFileSync(resolve(ROOT, "src/game/multi-proof-positions.json"), "utf8")) as Array<{
+    puzzle: Puzzle;
+    preMateFen: string;
+  }>;
+
+  const bindings = easy.flatMap((puzzle) => {
+    try {
+      return [{ id: puzzle.id, signals: publicSignals(puzzlePublicInputs(puzzle)).join(",") }];
+    } catch {
+      return [];
+    }
+  });
+  for (const { puzzle, preMateFen } of multi) {
+    bindings.push({ id: puzzle.id, signals: publicSignals(publicMateInputs(preMateFen)).join(",") });
+  }
+
+  expect(new Set(bindings.map(({ id }) => id)).size).toBe(bindings.length);
+  expect(new Set(bindings.map(({ signals }) => signals)).size).toBe(bindings.length);
+});
+
 type SubmissionResult =
   | { ok: true; puzzleId: string; proof: unknown }
   | { ok: false; status: number; error: string };
@@ -71,8 +96,7 @@ interface SubmissionModule {
   ): Promise<SubmissionResult>;
 }
 
-// Enable when supabase/functions/_shared/submission.ts is implemented (these tests are its spec)
-describe.skip("checkSubmission", () => {
+describe("checkSubmission", () => {
   const fixtures = resolve(ROOT, "supabase/functions/verify-test/fixtures");
   const proof001cr = JSON.parse(readFileSync(resolve(fixtures, "proof.json"), "utf8")) as unknown;
   const puzzles = JSON.parse(readFileSync(resolve(SHARED, "puzzles/easy.json"), "utf8")) as Puzzle[];
@@ -110,6 +134,11 @@ describe.skip("checkSubmission", () => {
 
   it("rejects the 001cr proof for another puzzle (003AX)", async () => {
     const result = await check(puzzles, vkey, "003AX", proof001cr);
+    expect(result).toEqual({ ok: false, status: 422, error: "proof did not verify" });
+  });
+
+  it.each(["000hf", "001wR"])("rejects an Easy proof for catalog puzzle %s", async (puzzleId) => {
+    const result = await check(puzzles, vkey, puzzleId, proof001cr);
     expect(result).toEqual({ ok: false, status: 422, error: "proof did not verify" });
   });
 

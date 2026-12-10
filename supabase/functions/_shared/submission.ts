@@ -1,25 +1,9 @@
-// Decision logic for the submit-proof Edge Function. No Deno, Supabase or HTTP APIs here, so
-// it also runs in Node (tested by src/supabase-shared.test.ts).
-//
-// STUB, to be written by the team. Until then it fails closed: every submission is rejected
-// with 501, so nothing can reach public.solves.
-//
-// What checkSubmission must do (the skipped "checkSubmission" tests in
-// src/supabase-shared.test.ts are the spec):
-//   * Validate puzzleId (400 if malformed) and look it up in the bundled easy-tier puzzles
-//     (404 if unknown).
-//   * Validate that proof has the Groth16 shape: protocol "groth16", curve "bn128", pi_a/pi_c
-//     3 decimal strings, pi_b 3 pairs of decimal strings (400 if not). Keep only those fields.
-//   * Rebuild the public signals on the server with the copied puzzlePublicInputs +
-//     publicSignals (./crypto/mate-in-one.ts). Never take signals from the client.
-//     400 "puzzle not supported by this circuit" if building the inputs throws.
-//   * groth16.verify (snarkjs) with the bundled verification key: 400 if it throws,
-//     422 "proof did not verify" if it returns false.
-//   * Return { ok: true, puzzleId, proof: <cleaned proof> } ONLY when verify returned true.
-
+import { groth16 } from "snarkjs";
+import { publicMateInputs } from "./crypto/mate-inputs.ts";
+import { publicSignals, puzzlePublicInputs } from "./crypto/mate-in-one.ts";
 import type { Puzzle } from "./game/types.ts";
+import multiProofPositions from "./puzzles/multi-proof-positions.json" with { type: "json" };
 
-/** The Groth16 proof fields snarkjs reads. */
 export interface Groth16ProofShape {
   pi_a: [string, string, string];
   pi_b: [[string, string], [string, string], [string, string]];
@@ -30,24 +14,80 @@ export interface Groth16ProofShape {
 
 export type SubmissionResult =
   | { ok: true; puzzleId: string; proof: Groth16ProofShape }
-  | { ok: false; status: 400 | 404 | 422 | 501; error: string };
+  | { ok: false; status: 400 | 404 | 422; error: string };
 
-/**
- * Decides whether `proof` proves a mate-in-1 for `puzzleId`. Not implemented yet: always
- * rejects.
- *
- * @param puzzles the server's bundled easy-tier puzzles (the only tier the circuit covers)
- * @param vkey    the bundled verification key for mate1-w-v1
- */
-export function checkSubmission(
+function isDecimal(value: unknown): value is string {
+  return typeof value === "string" && value.length > 0 && !/[^0-9]/.test(value);
+}
+
+function isPair(value: unknown): value is [string, string] {
+  return Array.isArray(value) && value.length === 2
+    && isDecimal(value[0]) && isDecimal(value[1]);
+}
+
+function isTriple(value: unknown): value is [string, string, string] {
+  return Array.isArray(value) && value.length === 3
+    && isDecimal(value[0]) && isDecimal(value[1]) && isDecimal(value[2]);
+}
+
+function parseProof(value: unknown): Groth16ProofShape | null {
+  if (typeof value !== "object" || value === null || Array.isArray(value)) {
+    return null;
+  }
+
+  const { pi_a, pi_b, pi_c, protocol, curve } = value as Record<string, unknown>;
+  if (protocol !== "groth16" || curve !== "bn128"
+    || !isTriple(pi_a) || !isTriple(pi_c)
+    || !Array.isArray(pi_b) || pi_b.length !== 3
+    || !isPair(pi_b[0]) || !isPair(pi_b[1]) || !isPair(pi_b[2])) {
+    return null;
+  }
+
+  return { pi_a, pi_b: [pi_b[0], pi_b[1], pi_b[2]], pi_c, protocol, curve };
+}
+
+export async function checkSubmission(
   puzzles: readonly Puzzle[],
   vkey: unknown,
   puzzleId: unknown,
   proof: unknown,
 ): Promise<SubmissionResult> {
-  void puzzles;
-  void vkey;
-  void puzzleId;
-  void proof;
-  return Promise.resolve({ ok: false, status: 501, error: "proof verification not implemented yet" });
+  if (typeof puzzleId !== "string" || puzzleId.length < 1
+    || puzzleId.length > 16 || /[^A-Za-z0-9]/.test(puzzleId)) {
+    return { ok: false, status: 400, error: "invalid puzzle id" };
+  }
+
+  const entry = puzzles.find((puzzle) => puzzle.id === puzzleId)
+    ?? multiProofPositions.find((position) => position.puzzle.id === puzzleId);
+  if (!entry) {
+    return { ok: false, status: 404, error: "unknown puzzle" };
+  }
+
+  const cleanProof = parseProof(proof);
+  if (!cleanProof) {
+    return { ok: false, status: 400, error: "invalid proof format" };
+  }
+
+  let signals: string[];
+  try {
+    // The caller supplies a puzzle ID. Only the server catalog determines the
+    // starting position or Stockfish-reachable pre-mate position for that ID.
+    const inputs = "preMateFen" in entry ? publicMateInputs(entry.preMateFen) : puzzlePublicInputs(entry);
+    signals = publicSignals(inputs);
+  } catch {
+    return { ok: false, status: 400, error: "puzzle not supported by this circuit" };
+  }
+
+  let verified: boolean;
+  try {
+    verified = await groth16.verify(vkey, signals, cleanProof);
+  } catch {
+    return { ok: false, status: 400, error: "invalid proof" };
+  }
+
+  if (!verified) {
+    return { ok: false, status: 422, error: "proof did not verify" };
+  }
+
+  return { ok: true, puzzleId, proof: cleanProof };
 }

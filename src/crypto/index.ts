@@ -8,6 +8,7 @@
 import { groth16, type Groth16Proof } from "snarkjs";
 import type { Puzzle } from "../game/types";
 import type { ProveRequest, ProveResponse } from "./prove-worker";
+import { publicMateInputs } from "./mate-inputs";
 import { publicSignals, puzzlePublicInputs } from "./mate-in-one";
 
 
@@ -70,7 +71,7 @@ export function commitMoveCount(k: number): Promise<Commitment> {
   return Promise.reject(new Error(NOT_IMPLEMENTED));
 }
 
-export function proveMateInOne(puzzle: Puzzle, move: string): Promise<Groth16Proof>{
+export function proveMateInOne(puzzle: Puzzle, move: string, preMateFen?: string): Promise<Groth16Proof> {
   const worker = new Worker(new URL("./prove-worker.ts", import.meta.url), { type: "module" });
   return new Promise<Groth16Proof>((resolve, reject) => {
     worker.onmessage = (event: MessageEvent<ProveResponse>) => {
@@ -85,7 +86,7 @@ export function proveMateInOne(puzzle: Puzzle, move: string): Promise<Groth16Pro
       reject(new Error(event.message || "Prover worker crashed"));
     };
 
-    const request: ProveRequest = { puzzle, move };
+    const request: ProveRequest = { puzzle, move, preMateFen };
     worker.postMessage(request);
   });
 }
@@ -101,9 +102,10 @@ function loadVerificationKey(): Promise<unknown> {
   return vkeyPromise;
 }
 
-export async function verifyMateInOne(puzzle: Puzzle, proof: Groth16Proof): Promise<boolean> {
+export async function verifyMateInOne(puzzle: Puzzle, proof: Groth16Proof, preMateFen?: string): Promise<boolean> {
   const vkey = await loadVerificationKey();
-  return groth16.verify(vkey, publicSignals(puzzlePublicInputs(puzzle)), proof);
+  const inputs = preMateFen ? publicMateInputs(preMateFen) : puzzlePublicInputs(puzzle);
+  return groth16.verify(vkey, publicSignals(inputs), proof);
 }
 
 export function canProveMateInOne(puzzle: Puzzle): boolean{

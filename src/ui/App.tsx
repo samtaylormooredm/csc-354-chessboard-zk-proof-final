@@ -1,4 +1,6 @@
 import { useEffect, useState } from "react";
+import { canProveMateInOne } from "../crypto";
+import multiProofPositions from "../game/multi-proof-positions.json";
 import type { Puzzle, Tier } from "../game/types";
 import { AuthPanel } from "./AuthPanel";
 import { Board } from "./Board";
@@ -10,37 +12,41 @@ import { useAuth } from "./useAuth";
 import { usePlayer } from "./usePlayer";
 import { YourStanding } from "./YourStanding";
 
-const PLAYER_ID = "player1";
+const multiPuzzles: Record<"medium" | "hard", Puzzle[]> = { medium: [], hard: [] };
+for (const entry of multiProofPositions) {
+  const puzzle = entry.puzzle as Puzzle;
+  if (puzzle.tier !== "easy") multiPuzzles[puzzle.tier].push(puzzle);
+}
 
 export function App() {
   const [tier, setTier] = useState<Tier>("easy");
-  const [puzzlesByTier, setPuzzlesByTier] = useState<Partial<Record<Tier, Puzzle[]>>>({});
+  const [easyPuzzles, setEasyPuzzles] = useState<Puzzle[]>();
   const [indexByTier, setIndexByTier] = useState<Record<Tier, number>>({ easy: 0, medium: 0, hard: 0 });
-  const [loadError, setLoadError] = useState<string | null>(null);
+  const [easyLoadError, setEasyLoadError] = useState<string | null>(null);
 
-  const puzzles = puzzlesByTier[tier];
   useEffect(() => {
-    if (puzzles) return;
     let cancelled = false;
-    setLoadError(null);
-    fetch(`${import.meta.env.BASE_URL}puzzles/${tier}.json`)
+    fetch(`${import.meta.env.BASE_URL}puzzles/easy.json`)
       .then((res) => {
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         return res.json() as Promise<Puzzle[]>;
       })
       .then(
         (list) => {
-          if (!cancelled) setPuzzlesByTier((prev) => ({ ...prev, [tier]: list }));
+          if (!cancelled) setEasyPuzzles(list.filter(canProveMateInOne));
         },
         (err: unknown) => {
-          if (!cancelled) setLoadError(err instanceof Error ? err.message : String(err));
+          if (!cancelled) setEasyLoadError(err instanceof Error ? err.message : String(err));
         },
       );
     return () => {
       cancelled = true;
     };
-  }, [tier, puzzles]);
+  }, []);
 
+  const puzzles = tier === "easy" ? easyPuzzles : multiPuzzles[tier];
+  const puzzleCount = puzzles?.length ?? null;
+  const loadError = tier === "easy" ? easyLoadError : null;
   const index = indexByTier[tier];
   const puzzle = puzzles?.[index] ?? null;
   const { state, move, retry, engineError, attemptNumber } = useAttempt(puzzle);
@@ -53,6 +59,11 @@ export function App() {
   // While a new puzzle is loading, `state` can briefly still belong to the previous one.
   const current = state.phase !== "Loading" && state.puzzle === puzzle ? state : null;
 
+  function nextPuzzle() {
+    if (!puzzleCount) return;
+    setIndexByTier((prev) => ({ ...prev, [tier]: (prev[tier] + 1) % puzzleCount }));
+  }
+
   return (
     <div className="app">
       <header className="topbar">
@@ -61,12 +72,12 @@ export function App() {
           Zero-Knowledge Mate
         </div>
         {supabase && (
-          <div className="lb-bar">
+          <div className={user ? "lb-bar" : "lb-bar lb-bar-signed-out"}>
             <YourStanding signedIn={user !== null} player={player} version={leaderboardVersion} />
             <LeaderboardButton version={leaderboardVersion} myName={myName} />
+            <AuthPanel session={session} />
           </div>
         )}
-        <AuthPanel session={session} />
       </header>
 
       <main className="layout">
@@ -80,7 +91,9 @@ export function App() {
               onMove={move}
             />
           ) : (
-            <div className="board board-placeholder">{loadError ? "Could not load puzzles" : "Loading…"}</div>
+            <div className="board board-placeholder">
+              {loadError ? "Could not load puzzles" : puzzleCount === 0 ? "No puzzles available" : "Loading…"}
+            </div>
           )}
         </section>
 
@@ -89,10 +102,9 @@ export function App() {
           onTier={setTier}
           puzzle={puzzle}
           puzzleNumber={index + 1}
-          puzzleCount={puzzles?.length ?? 0}
+          puzzleCount={puzzleCount}
           state={current ?? { phase: "Loading" }}
           attemptKey={`${puzzle?.id ?? ""}:${attemptNumber}`}
-          playerId={PLAYER_ID}
           loadError={loadError}
           engineError={engineError}
           onRetry={retry}
@@ -101,9 +113,7 @@ export function App() {
               ? { canSubmit: user !== null && myName !== null, onSubmitted: () => setLeaderboardVersion((v) => v + 1) }
               : null
           }
-          onNext={() =>
-            setIndexByTier((prev) => ({ ...prev, [tier]: (prev[tier] + 1) % Math.max(puzzles?.length ?? 1, 1) }))
-          }
+          onNext={nextPuzzle}
         />
       </main>
     </div>
