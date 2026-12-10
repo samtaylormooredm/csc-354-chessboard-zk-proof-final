@@ -1,8 +1,10 @@
 import { useEffect, useState } from "react";
 import type { Puzzle, Tier } from "../game/types";
+import { AuthPanel } from "./AuthPanel";
 import { Board } from "./Board";
 import { SidePanel } from "./SidePanel";
 import { useAttempt } from "./useAttempt";
+import { useAuth } from "./useAuth";
 
 const PLAYER_ID = "player1";
 
@@ -38,6 +40,7 @@ export function App() {
   const index = indexByTier[tier];
   const puzzle = puzzles?.[index] ?? null;
   const { state, move, retry, engineError, attemptNumber } = useAttempt(puzzle);
+  const { session } = useAuth();
 
   // While a new puzzle is loading, `state` can briefly still belong to the previous one.
   const current = state.phase !== "Loading" && state.puzzle === puzzle ? state : null;
@@ -49,6 +52,7 @@ export function App() {
           <span className="brand-mark" aria-hidden="true">♞</span>
           Zero-Knowledge Mate
         </div>
+        <AuthPanel session={session} />
       </header>
 
       <main className="layout">

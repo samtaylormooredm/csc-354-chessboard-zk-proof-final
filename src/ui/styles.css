@@ -483,3 +483,98 @@ textarea {
     max-height: none;
   }
 }
+
+/* Auth panel (top bar, right of the brand) */
+.topbar {
+  /* Let the auth form wrap onto a second row instead of overflowing the fixed-height bar. */
+  height: auto;
+  min-height: var(--topbar-h);
+  flex-wrap: wrap;
+  gap: 8px var(--gap);
+  padding-top: 8px;
+  padding-bottom: 8px;
+}
+
+.auth {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-left: auto;
+  font-size: 13.5px;
+}
+
+.auth .btn {
+  padding: 6px 12px;
+  font-size: 13.5px;
+}
+
+.auth-field {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--muted);
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.auth-field input {
+  width: 170px;
+  padding: 6px 10px;
+  background: var(--panel-raised);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  color: var(--text);
+  font-size: 13.5px;
+}
+
+.auth-field input:focus {
+  border-color: var(--blue);
+}
+
+.auth-user {
+  color: var(--muted);
+}
+
+.auth-signed-in .auth-user {
+  max-width: 260px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.auth-error {
+  margin: 0;
+  max-width: 280px;
+  color: #f0a297;
+  font-size: 12.5px;
+}
+
+.auth-error:empty {
+  margin: 0 -4px; /* cancel the flex gap left by the empty live region */
+}
+
+@media (max-width: 860px) {
+  .auth,
+  .auth-form {
+    width: 100%;
+    justify-content: flex-start;
+    margin-left: 0;
+  }
+
+  .auth-field {
+    flex: 1 1 200px;
+  }
+
+  .auth-field input {
+    flex: 1;
+    width: auto;
+    min-width: 0;
+  }
+
+  .auth-error {
+    flex-basis: 100%;
+    max-width: none;
+  }
+}
