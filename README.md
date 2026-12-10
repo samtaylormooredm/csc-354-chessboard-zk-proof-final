@@ -4,7 +4,14 @@ Chess puzzle competition for CSC 354. Players solve "mate in N" puzzles against 
 deterministic Stockfish defender; fewest moves to checkmate wins. Tiers: easy = mate in 1,
 medium = mate in 2, hard = mate in 3. The cryptography (commitments, zero-knowledge proofs) is
 written by hand by the team in `src/crypto`. The commitments are still stubbed out; a Groth16
-mate-in-1 proof (Circom + snarkjs) works for the easy puzzles it supports.
+proof (Circom + snarkjs) checks the mating move. Easy proofs use the starting
+position. Medium and Hard proofs use a position reached by replaying a curated line against
+Stockfish. The leaderboard verifier picks that position from its own catalog using the
+original puzzle ID. The final move stays private.
+
+The picker shows 47 Easy, 45 Medium, and 47 Hard puzzles. Each Medium or Hard puzzle has one
+catalog position before mate. A different line can checkmate and still fall outside that
+catalog. See [the circuit notes](src/crypto/README.md) for the full-line circuit extension.
 
 The proving key `public/circuits/mate1-w-v1/mate-in-one_final.zkey` (83 MB) is not in git;
 get a copy from the team. Don't regenerate it: new keys invalidate existing proofs.

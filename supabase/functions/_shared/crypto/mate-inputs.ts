@@ -14,19 +14,24 @@ function isSpecialMove(move: Move) {
     || move.isKingsideCastle() || move.isQueensideCastle();
 }
 
+export function encodeBoard(chess: Chess): number[] {
+  const board = new Array(64).fill(0);
+  for (const piece of chess.board().flat()) {
+    if (piece) {
+      board[squareIndex(piece.square)] =
+        pieceCodes[piece.type] + (piece.color === "b" ? 6 : 0);
+    }
+  }
+  return board;
+}
+
 export function publicMateInputs(fen: string) {
   const start = new Chess(fen);
   if (start.turn() !== "w") {
     throw new Error("This circuit expects White to move.");
   }
 
-  const board = new Array(64).fill(0);
-  for (const piece of start.board().flat()) {
-    if (piece) {
-      board[squareIndex(piece.square)] =
-        pieceCodes[piece.type] + (piece.color === "b" ? 6 : 0);
-    }
-  }
+  const board = encodeBoard(start);
 
   const replies = new Map<number, [number, number]>();
 
