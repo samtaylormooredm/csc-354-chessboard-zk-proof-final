@@ -30,6 +30,7 @@ const COPIED_SOURCES: Array<[source: string, copy: string]> = [
 
 const COPIED_JSON: Array<[source: string, copy: string]> = [
   ["public/puzzles/easy.json", "puzzles/easy.json"],
+  ["src/game/multi-proof-positions.json", "puzzles/multi-proof-positions.json"],
   ["public/circuits/mate1-w-v1/verification_key.json", "circuits/mate1-w-v1/verification_key.json"],
 ];
 
@@ -110,6 +111,11 @@ describe("checkSubmission", () => {
 
   it("rejects the 001cr proof for another puzzle (003AX)", async () => {
     const result = await check(puzzles, vkey, "003AX", proof001cr);
+    expect(result).toEqual({ ok: false, status: 422, error: "proof did not verify" });
+  });
+
+  it.each(["000hf", "001wR"])("rejects an Easy proof for catalog puzzle %s", async (puzzleId) => {
+    const result = await check(puzzles, vkey, puzzleId, proof001cr);
     expect(result).toEqual({ ok: false, status: 422, error: "proof did not verify" });
   });
 

@@ -1,6 +1,8 @@
 import { groth16 } from "snarkjs";
+import { publicMateInputs } from "./crypto/mate-inputs.ts";
 import { publicSignals, puzzlePublicInputs } from "./crypto/mate-in-one.ts";
 import type { Puzzle } from "./game/types.ts";
+import multiProofPositions from "./puzzles/multi-proof-positions.json" with { type: "json" };
 
 export interface Groth16ProofShape {
   pi_a: [string, string, string];
@@ -55,8 +57,9 @@ export async function checkSubmission(
     return { ok: false, status: 400, error: "invalid puzzle id" };
   }
 
-  const puzzle = puzzles.find((entry) => entry.id === puzzleId);
-  if (!puzzle) {
+  const entry = puzzles.find((puzzle) => puzzle.id === puzzleId)
+    ?? multiProofPositions.find((position) => position.puzzle.id === puzzleId);
+  if (!entry) {
     return { ok: false, status: 404, error: "unknown puzzle" };
   }
 
@@ -67,7 +70,10 @@ export async function checkSubmission(
 
   let signals: string[];
   try {
-    signals = publicSignals(puzzlePublicInputs(puzzle));
+    // The caller supplies a puzzle ID. Only the server catalog determines the
+    // starting position or Stockfish-reachable pre-mate position for that ID.
+    const inputs = "preMateFen" in entry ? publicMateInputs(entry.preMateFen) : puzzlePublicInputs(entry);
+    signals = publicSignals(inputs);
   } catch {
     return { ok: false, status: 400, error: "puzzle not supported by this circuit" };
   }

@@ -1,4 +1,4 @@
-// submit-proof: records a verified mate-in-1 solve on the leaderboard.
+// submit-proof: records a solve whose final move is proved on the leaderboard.
 //
 // This is the ONLY path by which rows get into public.solves (browsers have no write grant).
 //
@@ -12,7 +12,7 @@
 //
 // Security notes:
 //   * The user id comes ONLY from the access token, validated by Supabase Auth (getUser).
-//   * Public signals are rebuilt server-side from the bundled puzzle (checkSubmission);
+//   * Public signals come from the bundled puzzle or its catalog position (checkSubmission);
 //     the client never supplies them.
 //   * The insert happens only after groth16.verify returned true.
 //   * Tokens and proofs are never logged.
@@ -32,7 +32,7 @@ import verificationKey from "../_shared/circuits/mate1-w-v1/verification_key.jso
 type CurveGlobal = { curve_bn128?: unknown };
 (globalThis as CurveGlobal).curve_bn128 = await buildBn128(true);
 
-const PUZZLES = easyPuzzles as Puzzle[];
+const EASY_PUZZLES = easyPuzzles as Puzzle[];
 const MAX_BODY_BYTES = 16 * 1024;
 
 const CORS_HEADERS = {
@@ -121,7 +121,7 @@ Deno.serve(async (req: Request) => {
     const { puzzleId, proof } = body as { puzzleId?: unknown; proof?: unknown };
 
     // 3. Verify. Signals are rebuilt from the bundled puzzle inside checkSubmission.
-    const result = await checkSubmission(PUZZLES, verificationKey, puzzleId, proof);
+    const result = await checkSubmission(EASY_PUZZLES, verificationKey, puzzleId, proof);
     if (!result.ok) return fail(result.status, result.error);
     // From here on the proof verified (groth16.verify returned true).
 

@@ -35,7 +35,7 @@ export function YourStanding({ signedIn, player, version }: { signedIn: boolean;
     const row = board.rows[index];
     detail = row
       ? `#${index + 1} of ${board.rows.length} · ${row.solved} solved`
-      : "Not ranked yet: solve an easy puzzle and submit your proof";
+      : "Not ranked yet: solve a puzzle and submit your proof";
   }
 
   return (
